@@ -1,0 +1,356 @@
+\documentclass[journal]{IEEEtran}
+
+% Standard IEEEtran packages
+\usepackage{amsmath,amsfonts}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{microtype}
+
+% Compact float and equation spacing for a clean 8-page IEEE Transactions layout
+\setlength{\textfloatsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\dbltextfloatsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\dblfloatsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{1pt}
+
+\hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore}
+
+\begin{document}
+\bstctlcite{IEEEexample:BSTcontrol}
+
+% ==============================================================================
+% TITLE & AUTHORS
+% ==============================================================================
+\title{Multi-Dimensional Redistribution of Global Marine Fishes Under Ocean Warming: A Bias-Corrected Multidecadal Analysis (1993--2024)}
+
+\author{Dinh~C.~Pham~and~Han~Q.~Nguyen-Thi%
+\thanks{D.~C.~Pham and H.~Q.~Nguyen-Thi are with the Faculty of Information Systems, University of Information Technology, Vietnam National University Ho Chi Minh City, Ho Chi Minh City, Vietnam.}}
+
+\markboth{Manuscript, December~2026}%
+{Pham and Nguyen-Thi: Multi-Dimensional Redistribution of Global Marine Fishes Under Ocean Warming}
+
+\maketitle
+
+% ==============================================================================
+% ABSTRACT & KEYWORDS
+% ==============================================================================
+\begin{abstract}
+Global marine fishes are redistributing across latitude, depth, and thermal space under ocean warming, yet trend estimates from large presence-only archives remain vulnerable to severe spatio-temporal sampling bias. We present a reproducible, out-of-core Apache Spark pipeline integrating 256.3M cleaned Ocean Biodiversity Information System (OBIS) records (43.8M marine fish records, 1993--2024), 3D Copernicus GREP ocean temperatures, and standardized FISHGLOB bottom-trawl surveys. We evaluate uncorrected baselines (M0), grid--year balancing (M1), and target-group inverse-effort weighting (M2) across poleward latitude, depth, and realized thermal niche against a fixed-baseline warming reference. In controlled simulations under strong bias, M2 cuts latitudinal bias by 85\% and null depth false positives from 100\% to 3.3\%, though degraded trawl benchmarks show effort weighting cannot overcome severe structural coverage loss. Globally on OBIS, moving from M0 to M2 reverses up to 10.4\% of trend signs and eliminates 18.4--32.5\% of uncorrected significant trends. Once dataset-cluster uncertainty is accounted for, realized thermal niche warming ($+0.21^\circ\text{C}$/decade; 95\%~CI $[+0.10, +0.34]$) is the sole robust global signal. Observed shifts provide no net global thermal buffering (47.5\% overshoot); species-level medians diverge sharply between Northern/Polar buffering and Southern acceleration, though hemispheric dataset-cluster CIs span zero amid heavy Northern Temperate data skew (74.7\%). All 9/9 sensitivity variants---including event-level deduplication---preserve $\text{M2} > \text{M1} > \text{M0}$, and Spark achieves $3.6\times$ core scaling ($1 \to 8$ cores) with exact numerical agreement against DuckDB and pandas.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Marine fish redistribution, sampling-bias correction, realized thermal niche, Apache Spark, OBIS, 3D ocean warming.
+\end{IEEEkeywords}
+
+% ==============================================================================
+% SECTION I: INTRODUCTION
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+\IEEEPARstart{O}{cean} warming is reorganizing marine biodiversity across geographic space and depth, with direct consequences for fisheries management, ecosystem functioning, and transboundary conservation \cite{L01,L04,L05}. Regional studies established that marine fishes respond via poleward shifts, deepening, or combined vertical--horizontal movements \cite{L02,L03}. However, spatial redistribution does not guarantee stable thermal exposure or positive population abundance \cite{L07,L09}. Global syntheses further show that empirical shift estimates frequently diverge from climate-only expectations, with methodological choices---sampling design, spatial coverage, and time-series length---often rivaling ecological traits in explaining observed variability \cite{L06,L16}.
+
+Two data paradigms dominate marine redistribution research, each with a structural trade-off. Standardized bottom-trawl surveys, harmonized in FISHGLOB \cite{L14}, record explicit effort and true absences but concentrate on Northern Hemisphere temperate shelves \cite{L15}. Conversely, global presence-only aggregators such as the Ocean Biodiversity Information System (OBIS) span all ocean basins at tens-of-gigabytes scale \cite{D01_OBIS}, yet combine heterogeneous surveys whose sampling intensity fluctuates strongly across regions, depths, and decades \cite{L10}. Without explicit bias correction, regional monitoring surges shift raw observation centroids and manufacture spurious range-shift trends \cite{L11,L12}.
+
+Three intersecting gaps motivate this work. First, although target-group weighting and spatio-temporal balancing are established in species distribution modeling \cite{L11,L12,L13}, their ability to recover decadal latitudinal and depth slopes---and valid confidence intervals---remains under-tested across both degraded trawl benchmarks and known-trend simulations prior to global deployment. Second, most global syntheses rely on 2D sea surface temperature (SST) \cite{L16}, even though mobile fishes adjust depth within the water column \cite{L08,L09}; testing whether redistribution buffers warming requires coupling 3D occurrences with depth-resolved ocean reanalyses. Third, integrating multi-hundred-million-record occurrence archives with 3D physical reanalyses demands reproducible, out-of-core big data workflows rigorously benchmarked for scalability and numerical accuracy.
+
+We develop an end-to-end, reproducible Apache Spark pipeline (Fig.~\ref{fig:framework}) integrating OBIS, 3D Copernicus Marine GREP temperatures, and FISHGLOB~v2.0.1 over 1993--2024 to address five research questions:
+\begin{itemize}
+\setlength{\itemsep}{0.5pt}
+\item \textbf{RQ1 (Validation, V1):} How accurately do grid--year balancing (M1) and target-group effort weighting (M2) recover latitudinal and depth trends over uncorrected estimates (M0) under controlled bias?
+\item \textbf{RQ2 (Global 3D Trends, E1):} How do global latitude, depth, and realized thermal niche trends change after bias correction and dataset-cluster uncertainty quantification?
+\item \textbf{RQ3 (Thermal Buffering, E2):} Does observed redistribution buffer marine fishes relative to warming on their fixed initial 3D footprints?
+\item \textbf{RQ4 (Coverage \& Robustness, E3):} Which regions and taxa support inference, and how robust are results to grid size, weight caps, brackish taxa, cross-dataset duplication, within-event multiplicity, and dominant datasets?
+\item \textbf{RQ5 (Big Data Engineering, B1):} How does Spark scale across CPU cores and data volume, and verify numerically against single-node engines?
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/fig_0_framework_overview.png}
+\caption{Methodological and evaluation framework. (A)~3D marine fish redistribution metrics (poleward latitude, depth, realized thermal niche, fixed 5-year baseline), sampling-bias estimators on $0.25^\circ$ cells (M0, M1, M2), and decadal trend estimation (1993--2024). (B)~Five-pillar evaluation addressing RQ1--RQ5 across validation (V1), global 3D shifts (E1), thermal buffering (E2), coverage/sensitivity audits (E3), and Spark scalability (B1).}
+\label{fig:framework}
+\end{figure*}
+
+% ==============================================================================
+% SECTION II: RELATED WORK
+% ==============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Multi-Dimensional Range Shifts and Thermal Exposure}
+Marine ectotherms track isotherm shifts more closely than terrestrial species due to steeper thermal sensitivity and fewer physical barriers \cite{L01,L04,L05}. Bottom-trawl studies documented concurrent latitudinal and vertical shifts in the North Sea \cite{L02} and alignment with local climate velocities across North American shelves \cite{L03}. Meta-analyses showed that estimated velocities depend strongly on metric definition (centroid vs.\ range edges), data type, and thermal baseline \cite{L06}, while rapid shifts do not ensure population growth \cite{L07}. Recent studies reinforce multi-dimensional analysis: Auber \textit{et~al.} \cite{L08} reported widespread deepening and range expansion on European shelves; Maioli \textit{et~al.} \cite{L09} (bioRxiv preprint) found realized thermal niche warming more consistent than spatial displacement in Northern Hemisphere trawl surveys; and Oliveira \textit{et~al.} \cite{L16} showed that 2D SST niche models misestimate empirical shift rates because vertical depth adjustments of swimming marine taxa are omitted.
+
+\subsection{Sampling-Bias Correction and Trawl Survey Benchmarks}
+In presence-only biodiversity archives, uneven sampling effort confounds ecological signals with observer dynamics. Phillips \textit{et~al.} \cite{L11} proposed target-group background selection to mirror focal-taxon sampling bias, while Isaac \textit{et~al.} \cite{L12} showed via simulation that correction methods differ substantially in error and false-positive rates under shifting effort. Fithian \textit{et~al.} \cite{L13} formalized joint point-process models pooling presence-only and structured surveys under shared bias assumptions. For marine fishes, FISHGLOB \cite{L14} harmonizes scientific bottom-trawl hauls with survey-consistency flags, though individual surveys typically cover only portions of species ranges \cite{L15}. Using FISHGLOB as a controlled-degradation benchmark enables empirical stress-testing of presence-only estimators prior to global deployment.
+
+\subsection{Global Coverage Gaps and Big Data Workflows}
+Global syntheses of OBIS and GBIF confirm stark spatial and bathymetric sampling inequalities from coastal shelves to the deep sea \cite{L10}, paralleling temperate biases in literature syntheses \cite{L16} and trawl inventories \cite{L15}. At fine spatio-temporal resolutions, environmental matching and multi-species modeling incur substantial computational overhead \cite{L16}. Integrating raw OBIS Parquet archives \cite{D01_OBIS}, 3D Copernicus GREP reanalyses \cite{D02_GREP}, and FISHGLOB~v2.0.1 \cite{D03_FISHGLOB} in a version-locked Apache Spark pipeline directly bridges ecological bias correction with transparent big data engineering.
+
+% ==============================================================================
+% SECTION III: DATA AND APACHE SPARK PIPELINE
+% ==============================================================================
+\section{Data and Apache Spark Pipeline}
+\label{sec:data}
+
+\subsection{Data Sources and Provenance}
+This study integrates three open-access marine datasets with explicit version tracking:
+\begin{enumerate}
+\setlength{\itemsep}{0.5pt}
+\item \textit{Global Marine Occurrence Data (OBIS):} Downloaded from AWS~S3 \cite{D01_OBIS} on December~15, 2026 (7,493 Parquet files, 92.6~GiB), analyzed over the 32-year period 1993--2024.
+\item \textit{3D Ocean Temperature (GREP):} Monthly 3D ocean potential temperature from Copernicus Marine Global Ocean Ensemble Physics Reanalysis ({\footnotesize\texttt{GLOBAL\_\allowbreak MULTIYEAR\_\allowbreak PHY\_\allowbreak ENS\_\allowbreak 001\_\allowbreak 031}}, dataset {\footnotesize\texttt{cmems\_\allowbreak mod\_\allowbreak glo\_\allowbreak phy-\allowbreak mnstd\_\allowbreak my\_\allowbreak 0.25deg\_\allowbreak P1M-m}}) \cite{D02_GREP}, providing ensemble mean (\texttt{thetao\_mean}) and spread (\texttt{thetao\_std}) on a regular $0.25^\circ$ grid (verified centers at $0.00^\circ/0.25^\circ/0.50^\circ/0.75^\circ$) across 54 depth levels (0--2,000~m).
+\item \textit{Bottom-Trawl Surveys (FISHGLOB):} FISHGLOB~v2.0.1 from Zenodo (record \texttt{10218308}, verified ZIP MD5 {\footnotesize\texttt{f5810be6\allowbreak ff573cb9\allowbreak 55fff75a\allowbreak 3d6ff76d}}) \cite{L14,D03_FISHGLOB}, normalized via \texttt{haul\_id} into \texttt{hauls} (216,548 hauls) and \texttt{catch} (2,833,422 rows). Keeping the complete haul table preserves true surveyed absences for V1(a) controlled degradation.
+\end{enumerate}
+
+Taxonomic identities across OBIS and FISHGLOB are harmonized via World Register of Marine Species (WoRMS) identifiers (\texttt{species\_id}/\texttt{AphiaID}). All snapshots, target classes, and analytical thresholds are frozen in \texttt{configuration/\allowbreak project.json} prior to trend estimation to ensure reproducibility and prevent post-hoc tuning.
+
+\subsection{Quality Control, Filtering Funnel, and 3D Masking}
+Table~\ref{tab:data_funnel} summarizes the end-to-end filtering funnel. From the cleaned 1993--2024 OBIS table (256,255,650 records in 123 Parquet files, 18.91~GiB, excluding \texttt{dropped = true}), 57,874,003 valid absences (\texttt{absence = true}) are separated from 198,381,647 presences. Restricting presences to marine species-level records with valid coordinates yields 127,540,470 rows, of which seven WoRMS marine fish classes (\textit{Teleostei}, \textit{Elasmobranchii}, \textit{Holocephali}, \textit{Chondrostei}, \textit{Myxini}, \textit{Petromyzonti}, \textit{Coelacanthi}) represent 49,614,073 records (38.90\%; 14,074 species, 1,538 datasets)---both the largest taxonomic group in OBIS and directly comparable to FISHGLOB.
+
+Quality control uses two tiers so incomplete depth metadata do not discard valid horizontal records. First, spatial filtering removes \texttt{ON\_LAND} flags (5,523,048 rows) and coordinate uncertainty $> 25$~km (407,032 rows, $\approx 0.25^\circ$), producing \texttt{obis\_fish} (43,843,126 rows, 13,465 species, 61,318 $0.25^\circ$ cells). Second, flag-based vertical filtering (\texttt{depth\_clean\_ok}) keeps depth-deficient rows for latitude while excluding missing/negative depths, \texttt{DEPTH\_EXCEEDS\_BATH} (1,363,996 rows), and wide depth spans ($\text{max\_depth} - \text{min\_depth} > 100$~m; 1,883,446 rows) from depth and 3D thermal analyses. Timestamps are standardized in UTC: \texttt{month\_valid} requires \texttt{date\_start} and \texttt{date\_end} in the same year and month (no month imputation), and missing depths are never replaced with seafloor bathymetry. Cross-dataset duplication (CDD: identical species, coordinates, date, and depth across multiple \texttt{dataset\_id}s) totals 1,742,275 rows (3.512\%, 146,452 groups), retained in the main dataset and tested via deduplication in E3.
+
+Downloading global 3D GREP grids over 32 years requires $\sim$140~GiB. Instead, we extract the unique 3D mask (\texttt{grid\_lat}, \texttt{grid\_lon}, \texttt{depth\_level\_m}) occupied by \texttt{obis\_fish} within 0--2,000~m (99.77\% of valid fish depths) and ingest GREP year-by-year while keeping all 12 months per year for fixed-baseline warming (RQ3). This compresses the GREP lookup table to 322.9~MiB (38,417,280 rows, zero duplicate keys). A key-verified \texttt{LEFT JOIN} (with antimeridian wrapping $+180^\circ \to -180^\circ$ and 54-level midpoint binning) matches 14,950,172 of 25,227,803 3D-eligible fish records (59.26\%) with 0\% unexplained misses (audited in Section~\ref{sec:res_e3}).
+
+% --- TABLE I ---
+\begin{table}[t]
+\centering
+\caption{End-to-End Data Filtering and Integration Funnel Across OBIS, GREP, and FISHGLOB (1993--2024)}
+\label{tab:data_funnel}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.02}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Pipeline Stage / Source} & \textbf{Records / Units} & \textbf{Details} \\
+\midrule
+OBIS Raw S3 Snapshot & 7,493 files & 92.6 GiB Parquet \\
+OBIS Clean (1993--2024) & 256,255,650 & 18.91 GiB (123 files) \\
+\quad Presence Records & 198,381,647 & Excl. 57.87M absences \\
+Marine Fishes (7 WoRMS classes) & 49,614,073 & 14,074 sp., 1,538 DS \\
+Clean Fish Table (\texttt{obis\_fish}) & 43,843,126 & 13,465 sp., 61,318 cells \\
+3D-Eligible Fish Records & 25,227,803 & 2,045 eligible 3D sp. \\
+OBIS--GREP 3D Matched & 14,950,172 & 59.26\% (0\% unexplained) \\
+\midrule
+GREP 3D Masked (1993--2024) & 38,417,280 & 54 levels, 322.9 MiB \\
+FISHGLOB v2.0.1 (Hauls / Catch) & 216,548 / 2.83M & 13 surveys in V1(a) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Out-of-Core Parallel Processing Pipeline in Apache Spark}
+The ETL and aggregation pipeline executes on a single Ubuntu~24.04~LTS (WSL~2) workstation with OpenJDK~21, Python~3.12.3, and PySpark~4.3.0, combining the PySpark DataFrame API for schema normalization with Spark~SQL for relational joins, grouped estimators, and window-function weighted medians. Cleaned tables are stored as \texttt{year}-partitioned Snappy Parquet files (hash-repartitioned to avoid small-file skew) for fast partition pruning, providing a unified, cluster-portable workflow from raw 92.6~GiB Parquet archives through compact lookup joins (\texttt{grid\_regions}, \texttt{eligible\_species}, \texttt{effort\_grid\_year}). Shared statistical core functions (M0/M1/M2, inverse-effort weighting, bootstrap CIs, BH-FDR) are verified via automated \texttt{pytest} unit tests (4/4 passing) to ensure alignment between the global Spark workflow and V1 validation.
+
+% ==============================================================================
+% SECTION IV: METHODOLOGY
+% ==============================================================================
+\section{Methodology}
+\label{sec:methods}
+
+\subsection{Analysis Unit and Frozen Eligibility Criteria}
+Observations map onto the $0.25^\circ$ GREP grid and are classified by hemisphere (NH, SH) and latitudinal zone (Tropical $|\text{lat}| < 23.5^\circ$, Temperate $23.5^\circ$--$60^\circ$, Polar $\ge 60^\circ$). The analytical unit is the annual species--hemisphere aggregate $(s, h, t)$ over 1993--2024, split symmetrically into early (1993--2008) and late (2009--2024) halves. To curb short-series trend error \cite{L16}, we enforce thresholds frozen in \texttt{project.json}: $\ge 100$ records, $\ge 20$ distinct sampling events (\texttt{event\_key}), and $\ge 15$ years with $\ge 5$ years per half-period. Globally, 3,607 (latitude), 2,070 (depth), and 2,045 (3D) species qualify. Re-enforcing temporal balance per $(s, h)$ pair yields final panels of 4,359 latitude series (3,410 species), 2,273 depth series (1,933 species), and 2,003 thermal/RQ3 series (1,728 species).
+
+\subsection{Distribution Metrics and Fixed-Baseline Thermal Reference}
+For species $s$, hemisphere $h$, and year $t$ with weight $w_i > 0$ under M0, M1, or M2, we compute:
+\begin{equation}
+\text{Lat}_{s,h,t} = \frac{\sum_i w_i \, |\text{lat}_i|}{\sum_i w_i}, \qquad
+\text{Temp}_{s,h,t} = \frac{\sum_i w_i \, \theta_i}{\sum_i w_i},
+\label{eq:lat_temp}
+\end{equation}
+where positive latitudinal slopes denote poleward shifts (scaled by $111.1~\text{km}/^\circ$ on OBIS; kept in $^\circ$/decade per survey in V1) and $\theta_i$ is matched GREP potential temperature (\texttt{thetao\_mean}, $^\circ\text{C}$). Representative depth $\text{Depth}_{s,h,t}$ is the weighted median of \texttt{depth\_m} (positive = deepening), supplemented by weighted mean depth for sensitivity.
+
+For thermal buffering (RQ3), each series' fixed 3D footprint $\mathcal{B}_{s,h}$ is the unique set of GREP voxels $(\text{grid\_lat}, \text{grid\_lon}, \text{depth\_level\_m})$ occupied during its first five observed years ($[t_{\min}, t_{\min} + 4]$). Annual fixed-baseline temperature $\text{Base}_{s,h,t}$ averages annual mean GREP \texttt{thetao\_mean} across $\mathcal{B}_{s,h}$ over observed years (with full 32-year baselines as sensitivity). Thermal buffering is:
+\begin{equation}
+\Delta T_{s,h} = \text{Slope}_{\text{obs}}(s,h) - \text{Slope}_{\text{base}}(s,h),
+\label{eq:delta_t}
+\end{equation}
+where $\Delta T_{s,h} < 0$ indicates thermal buffering (slower observed warming than stationary waters) and $\Delta T_{s,h} > 0$ indicates thermal overshoot.
+
+\subsection{Sampling-Bias Correction Methods (M0, M1, M2)}
+All three estimators operate on the identical filtered domain:
+\begin{itemize}
+\setlength{\itemsep}{0.5pt}
+\item \textbf{M0 (Uncorrected Baseline):} Equal weights $w_i = 1$, representing raw centroids vulnerable to localized sampling surges.
+\item \textbf{M1 (Grid--Year Balancing):} Observations per $(s, h, t, \text{grid\_lat}, \text{grid\_lon})$ cell collapse to one cell mean (or median for depth), then average equally across occupied $0.25^\circ$ cells.
+\item \textbf{M2 (Target-Group Effort Weighting):} Following target-group theory \cite{L11}, spatio-temporal effort $E_{g,t}$ in cell $g$, year $t$ is the distinct event count across all seven fish classes (computed separately for all records and depth-valid records), giving inverse-effort weight:
+\begin{equation}
+w_i = \min\!\left(\frac{1}{E_{g(i), t(i)}},\, w_{\max}\right).
+\label{eq:m2_weight}
+\end{equation}
+Because integer OBIS counts satisfy $E_{g,t} \ge 1$, inverse weights are naturally bounded at $1.0$ in the primary run (no active truncation), while E3 tests an active cap at $w_{\max} = 0.5$ and V1 caps weights at the 95th percentile. On OBIS, weights apply at the occurrence-row level (matching (\ref{eq:lat_temp}) and (\ref{eq:m2_weight})), whereas FISHGLOB V1(a) deduplicates to one row per $(\texttt{haul\_id}, \text{species})$; we therefore explicitly audit within-event row multiplicity via event-level deduplication in E3.
+\end{itemize}
+
+\subsection{Trend Estimation, Uncertainty, and Validation Design (V1)}
+Decadal trends ($10 \times \text{slope}$) per $(s, h)$ series use OLS cross-checked with Theil--Sen slopes, Benjamini--Hochberg FDR ($q < 0.05$) for multi-species inference, and two-sided Wilcoxon signed-rank tests for paired contrasts. Uncertainty is quantified at two levels: (i)~species-level bootstrap 95\%~CIs of the median ($2,000$ resamples, Figs.~\ref{fig:e1}--\ref{fig:e2}), and (ii)~\textit{Dataset-Cluster Bootstrap} 95\%~CIs ($B = 200$, resampling entire \texttt{dataset\_id} clusters across 1,393 latitude, 594 depth, and 493 thermal datasets, Table~\ref{tab:e1_e2_summary}) via Spark additive sufficient statistics (\texttt{SUM}, \texttt{COUNT}) and vectorized NumPy resampling to account for within-survey correlation. Because medians are non-additive across clusters, depth cluster CIs in Table~\ref{tab:e1_e2_summary} are evaluated on weighted mean depth (sensitivity) rather than weighted median depth.
+
+Method validation (V1, seed \texttt{2026}, 100 bootstrap replicates/case) combines two benchmarks:
+\begin{itemize}
+\setlength{\itemsep}{0.5pt}
+\item \textbf{V1(a) FISHGLOB Controlled Degradation:} Across 13 standardized trawl surveys (120 species--survey pairs), full-survey haul-level occupancy trends (preserving true absences) serve as empirical truth. Hauls are then subsampled under three intensifying bias regimes (\texttt{lat\_time\_bias}, \texttt{depth\_time\_bias}, \texttt{combined\_bias}) hiding absences to stress-test M0, M1, and M2.
+\item \textbf{V1(b) Known-Trend Simulation:} Thirty replicates per regime simulate known trends---\texttt{null\_zero} ($0^\circ$, $0$~m), \texttt{poleward\_deep} ($+0.6^\circ$, $+15$~m), and \texttt{equator\_shoal} ($-0.6^\circ$, $-15$~m)---under moderate (1.4) and strong (2.4) spatio-temporal effort bias, measuring bias, RMSE, sign-error rate, null false-positive rate (FPR), and 95\%~CI coverage.
+\end{itemize}
+
+% ==============================================================================
+% SECTION V: EXPERIMENTAL RESULTS
+% ==============================================================================
+\section{Experimental Results}
+\label{sec:results}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/fig_v1a_fishglob_validation.png}
+\caption{Validation V1(a) on FISHGLOB~v2.0.1 controlled sampling degradation across 13 trawl surveys (120 species--survey pairs) under latitudinal--temporal, depth--temporal, and combined bias regimes: (a)~latitude RMSE, (b)~depth RMSE, (c)~latitude sign error, and (d)~latitude 95\%~CI coverage.}
+\label{fig:v1a}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/fig_v1b_simulation_validation.png}
+\caption{Validation V1(b) on known-trend simulations under strong spatio-temporal bias (30 replicates/regime: null zero, poleward + deepening, equatorward + shoaling): (a)~latitude bias, (b)~latitude RMSE, (c)~depth RMSE, and (d)~latitude 95\%~CI coverage for M0, M1, and M2.}
+\label{fig:v1b}
+\end{minipage}
+\end{figure*}
+
+\subsection{RQ1: Method Validation on FISHGLOB and Simulation (V1)}
+\label{sec:res_v1}
+Figs.~\ref{fig:v1a} and \ref{fig:v1b} summarize V1 validation accuracy. In V1(a) (Fig.~\ref{fig:v1a}), M1 and M2 consistently reduce trend RMSE over M0 across all three degradation regimes. Under \texttt{lat\_time\_bias}, latitudinal OLS RMSE drops from $1.196^\circ$/decade (M0) to $0.864$ (M1) and $0.835^\circ$/decade (M2); under \texttt{combined\_bias}, it drops from $0.580$ to $0.414$ (M1) and $0.387^\circ$/decade (M2). Under \texttt{depth\_time\_bias}, depth RMSE declines from $55.83$~m/decade (M0) to $49.56$ (M1) and $49.49$~m/decade (M2), while under \texttt{lat\_time\_bias}, M2 achieves the lowest cross-dimensional depth RMSE ($17.96$ vs.\ $25.86$~m/decade) and highest depth 95\%~CI coverage ($55.0\%$ vs.\ $39.2\%$). Nevertheless, under severe structural degradation on finite trawl grids, all estimators retain residual bias and sub-nominal latitudinal 95\%~CI coverage ($< 8\%$ in \texttt{lat\_time\_bias} and \texttt{combined\_bias}), showing that post-hoc weighting mitigates but cannot replace minimum survey coverage.
+
+In V1(b) (Fig.~\ref{fig:v1b}), where target-group effort directly captures the sampling process, M2 decisively outperforms M0 and M1 in point accuracy across regimes. Under strong bias in \texttt{null\_zero}, M2 reduces latitudinal bias by 85\% from $+1.139^\circ$/decade (M0) and $+0.665$ (M1) to $+0.171^\circ$/decade (RMSE $0.179$ vs.\ $1.140^\circ$/decade), and cuts null depth FPR from $100\%$ (M0) and $70.0\%$ (M1) to $3.3\%$ (depth 95\%~CI coverage $96.7\%$). In the opposing \texttt{equator\_shoal} regime, strong poleward bias induces $100\%$ latitudinal sign errors in M0 and M1, whereas M2 eliminates sign errors completely ($0\%$, RMSE $0.221$ vs.\ $1.162^\circ$/decade). However, Fig.~\ref{fig:v1b}(d) highlights an important caveat: under strong bias (2.4), M2's latitudinal 95\%~CI coverage remains low ($10.0$--$16.7\%$) because small residual bias from 95th-percentile weight capping exceeds narrow synthetic bootstrap intervals (under moderate bias 1.4, M2 latitudinal CI coverage reaches $56.7$--$83.3\%$).
+
+\subsection{RQ2: Global Multi-Dimensional Redistribution on OBIS (E1)}
+\label{sec:res_e1}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.56\textwidth]{figures/fig_e1_multidimensional_trends.png}
+\caption{Global 3D marine fish redistribution on OBIS + GREP (1993--2024, E1/RQ2): (a)~poleward latitude ($n = 4,359$), (b)~median (primary) and mean (sensitivity) depth ($n = 2,273$), (c)~realized thermal niche ($n = 2,003$), and (d)~sign reversals and lost BH-FDR significance ($q < 0.05$) from M0 to M2. Bars show species-level 95\%~CIs; cluster CIs appear in Table~\ref{tab:e1_e2_summary}.}
+\label{fig:e1}
+\end{figure*}
+
+% --- TABLE II ---
+\begin{table*}[t]
+\centering
+\caption{Global and Hemispheric Redistribution Trends (E1) and Thermal Buffering (E2), Comparing Species-Level and Dataset-Cluster Bootstrap ($B = 200$) 95\%~CIs}
+\label{tab:e1_e2_summary}
+\scriptsize
+\renewcommand{\arraystretch}{1.01}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\textbf{E1 Global Trends (Unit)} & \textbf{Method} & \textbf{Series} & \textbf{Median OLS} & \textbf{Species 95\% CI} & \textbf{Cluster 95\% CI} & \textbf{Rev. (\%)} & \textbf{Lost FDR (\%)} \\
+\midrule
+\multirow{3}{*}{Latitude (km/decade)}
+  & M0 & 4,359 & $+1.08$ & $[-3.90,\, +6.78]$ & $[-12.62,\, +24.64]$ & -- & -- \\
+  & M1 & 4,359 & $+2.82$ & $[-2.28,\, +7.36]$ & -- & 7.73 & 14.30 \\
+  & M2 & 4,359 & $+3.89$ & $[-0.25,\, +9.43]$ & $[-13.33,\, +24.91]$ & 10.35 & 32.46 \\
+\midrule
+\multirow{3}{*}{Depth Median (m/decade)}
+  & M0 & 2,273 & $+0.28$ & $[+0.10,\, +0.46]$ & -- & -- & -- \\
+  & M1 & 2,273 & $0.00$  & $[-0.14,\, +0.23]$ & -- & 8.62 & 20.85 \\
+  & M2 & 2,273 & $0.00$  & $[-0.19,\, +0.20]$ & -- & 9.11 & 24.20 \\
+\midrule
+\multirow{2}{*}{Depth Mean Sens. (m/decade)}
+  & M0 & 2,273 & $+0.24$ & $[+0.16,\, +0.42]$ & $[-0.48,\, +1.21]$ & -- & -- \\
+  & M2 & 2,273 & $+0.13$ & $[-0.02,\, +0.23]$ & $[-0.74,\, +1.01]$ & 6.25 & 16.69 \\
+\midrule
+\multirow{3}{*}{Thermal Niche ($^\circ$C/decade)}
+  & M0 & 2,003 & $+0.214$ & $[+0.190,\, +0.239]$ & $[+0.109,\, +0.351]$ & -- & -- \\
+  & M1 & 2,003 & $+0.207$ & $[+0.177,\, +0.232]$ & -- & 7.19 & 14.51 \\
+  & M2 & 2,003 & $+0.207$ & $[+0.184,\, +0.237]$ & $[+0.098,\, +0.338]$ & 6.94 & 18.39 \\
+\midrule
+\textbf{E2 / RQ3 Buffering ($\Delta T$, $^\circ$C/dec)} & \textbf{Method} & \textbf{Series} & \textbf{Median $\Delta T$} & \textbf{Species 95\% CI} & \textbf{Cluster 95\% CI} & \multicolumn{2}{r}{\textbf{Buffered Share ($\Delta T < 0$)}} \\
+\midrule
+Global (All Marine Fishes) & M2 & 2,003 & $+0.011$ & $[-0.017,\, +0.044]$ & $[-0.106,\, +0.105]$ & \multicolumn{2}{r}{48.98\%} \\
+Northern Hemisphere (NH)   & M2 & 1,189 & $-0.087$ & $[-0.114,\, -0.048]$ & $[-0.210,\, +0.020]$ & \multicolumn{2}{r}{56.94\%} \\
+Southern Hemisphere (SH)   & M2 &   814 & $+0.121$ & $[+0.087,\, +0.157]$ & $[-0.111,\, +0.454]$ & \multicolumn{2}{r}{37.35\%} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Fig.~\ref{fig:e1} and Table~\ref{tab:e1_e2_summary} present global 1993--2024 trends. Sampling-bias correction substantially alters shift magnitudes and inference:
+\begin{itemize}
+\setlength{\itemsep}{0.5pt}
+\item \textit{Latitude (4,359 series, 3,410 species):} Global median poleward OLS shift strengthens monotonically from $+1.08$ (M0) to $+2.82$ (M1) and $+3.89$~km/decade (M2; Theil--Sen $+3.58$; Wilcoxon vs.\ zero $p = 0.0143$; paired M2 vs.\ M0 $p = 0.0018$). Moving M0 $\to$ M2 reverses $10.35\%$ of signs and removes BH-FDR significance in $32.46\%$ of M0-significant series. Stratified M2 medians diverge geographically: NH ($+21.68$~km/decade, $n = 2,413$), Polar ($+319.61$, $n = 62$), and Temperate ($+14.91$, $n = 1,988$) shift poleward, whereas SH ($-8.03$, $n = 1,946$) and Tropical ($-6.19$, $n = 2,309$) trend slightly equatorward. \textit{Elasmobranchii} ($+23.34$~km/decade, $n = 288$) outpace \textit{Teleostei} ($+2.21$, $n = 4,047$).
+\item \textit{Depth (2,273 series, 1,933 species):} Uncorrected median depth suggests slight deepening ($+0.28$~m/decade, M0) that collapses to $0.00$~m/decade under M1 and M2 (paired M2 vs.\ M0 $p = 5.68 \times 10^{-12}$); mean-depth sensitivity attenuates from $+0.24$ to $+0.13$~m/decade. Correction reverses $9.11\%$ of signs and removes $24.20\%$ of BH-FDR significance. Hemispheres diverge: NH fishes deepen ($+0.90$~m/decade, $n = 1,303$) while SH fishes shoal ($-0.84$, $n = 970$).
+\item \textit{Realized Thermal Niche (2,003 series, 1,728 species):} Unlike spatial centroids, thermal exposure warms consistently across estimators: $+0.214$ (M0), $+0.207$ (M1), and $+0.207^\circ\text{C}$/decade (M2; Theil--Sen $+0.208$; $67.4\%$ warming; Wilcoxon $p = 1.19 \times 10^{-48}$), with $6.94\%$ sign reversals and $18.39\%$ lost M0 BH-FDR significance.
+\end{itemize}
+
+Dataset-Cluster Bootstrap 95\%~CIs ($B = 200$, Table~\ref{tab:e1_e2_summary}) widen substantially over species-level CIs: global latitude ($[-13.33, +24.91]$~km/decade) and mean depth ($[-0.74, +1.01]$~m/decade) span zero under dataset dependence, leaving realized thermal niche warming ($[+0.098, +0.338]^\circ\text{C}$/decade) as the sole unambiguous global signal.
+
+\subsection{RQ3: Observed vs. Fixed-Baseline Thermal Warming (E2)}
+\label{sec:res_e2}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_e2_rq3_thermal_buffering.png}
+\caption{Observed vs.\ fixed-baseline warming across marine fish groups (E2/RQ3, $n = 2,003$): (a)~median M2 observed warming vs.\ stationary 5-year 3D baseline warming, and (b)~thermal buffering contrast $\Delta T = \text{Observed} - \text{Fixed Baseline}$ ($^\circ\text{C}$/decade) with species 95\%~CIs and buffered share ($\Delta T < 0$).}
+\label{fig:e2}
+\end{figure*}
+
+Across 2,003 matched thermal series (Fig.~\ref{fig:e2}), 93.76\% ($1,878$) warmed on their fixed 3D footprints (median $+0.209^\circ\text{C}$/decade; full 32-year baseline $+0.204^\circ\text{C}$/decade). Globally, M2 observed exposure ($+0.207^\circ\text{C}$/decade) tracks stationary warming closely, leaving no net buffering ($\Delta T = +0.011^\circ\text{C}$/decade; $48.98\%$ buffered; cluster CI $[-0.106, +0.105]$). Quadrant decomposition following \cite{L16} reveals strong heterogeneity under warming baselines: $29.56\%$ ($n = 592$) exhibit cooling exposure (full buffering), $16.67\%$ ($n = 334$) warm slower than baseline (partial buffering), and $47.53\%$ ($n = 952$) experience thermal overshoot ($\text{Slope}_{\text{obs}} \ge \text{Slope}_{\text{base}} > 0$).
+
+Stratification reveals stark hemispheric polarization (Fig.~\ref{fig:e2}(b)). NH fishes ($n = 1,189$) show clear buffering ($\text{obs} = +0.134$ vs.\ $\text{base} = +0.219^\circ\text{C}$/decade; $\Delta T = -0.087$, $56.94\%$ buffered, Wilcoxon $p = 6.41 \times 10^{-6}$, though cluster CI $[-0.210, +0.020]$ touches zero), reinforced by Polar assemblages ($n = 51$, $\Delta T = -0.269$, $76.47\%$ buffered, $p = 4.89 \times 10^{-4}$). Conversely, SH fishes ($n = 814$) warm faster than fixed baselines ($\text{obs} = +0.300$ vs.\ $\text{base} = +0.195$; $\Delta T = +0.121^\circ\text{C}$/decade, $37.35\%$ buffered, $p = 1.93 \times 10^{-20}$, cluster CI $[-0.111, +0.454]$), consistent with their equatorward, shoaling centroids in E1.
+
+\subsection{RQ4: Data Coverage Gaps and Methodological Sensitivity (E3)}
+\label{sec:res_e3}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.56\textwidth]{figures/fig_e3_rq4_coverage_sensitivity.png}
+\caption{Global coverage gaps, 3D join audit, and sensitivity analysis (E3/RQ4): (a)~OBIS fish record share vs.\ species richness across six latitudinal bands, (b)~annual records vs.\ active datasets (1993--2024), (c)~complete OBIS--GREP 3D audit ($0\%$ unexplained), and (d)~global median latitude shift across nine variants (including event-level deduplication) preserving $\text{M2} > \text{M1} > \text{M0}$ in 9/9 cases.}
+\label{fig:e3}
+\end{figure*}
+
+Coverage audits (Fig.~\ref{fig:e3}) expose severe geographic, taxonomic, and temporal asymmetries in global OBIS fish data:
+\begin{itemize}
+\setlength{\itemsep}{0.5pt}
+\item \textit{Spatial \& Taxonomic Inequality:} \texttt{NH\_Temperate} holds $74.72\%$ of clean fish records ($32.76\text{M}$ rows, 967 datasets), followed by \texttt{SH\_Temperate} ($12.03\%$). Biodiversity peaks in the tropics (\texttt{NH\_Tropical}: 7,310 species, $3.28\%$; \texttt{SH\_Tropical}: 6,846 species, $5.33\%$), while \texttt{SH\_Polar} holds only $0.07\%$ ($28,892$ rows). \textit{Teleostei} ($89.86\%$) and \textit{Elasmobranchii} ($9.70\%$) dominate; minor classes yield at most four eligible species each.
+\item \textit{Temporal Concentration \& 3D Audit:} Annual rows grow from $0.76\text{M}$ (1993) to $3.84\text{M}$ (2024), yet active datasets decline after 2019 (reporting lag), with the top three datasets contributing $17.94\%$, $7.13\%$, and $6.09\%$ of all rows. Auditing 25,227,803 3D-eligible rows against GREP (Fig.~\ref{fig:e3}(c)) accounts for 100\%: $59.26\%$ matched, $24.14\%$ on $0.25^\circ$ coastal land cells, $16.52\%$ below model seafloor, $0.08\%$ $> 2,000$~m, and $0\%$ unexplained.
+\item \textit{Sensitivity Across Nine Variants (Incl.\ Event Multiplicity):} Auditing within-event multiplicity in \texttt{obis\_fish} shows 43.84M rows collapse to 9,351,492 unique $(\texttt{species\_id}, \texttt{event\_key})$ pairs (mean 4.69 rows/pair; 68.55\% single-row pairs). Across all nine perturbations (Fig.~\ref{fig:e3}(d))---baseline $0.25^\circ$, M2 cap $0.5$, $1.0^\circ$ grid, excluding brackish species ($n = 3,563$), deduplicating CDD, event-level deduplication, and leave-one-dataset-out (LODO) dropping each top-3 dataset---the ordering $\text{M2} > \text{M1} > \text{M0}$ holds in $9/9$ cases. Event-level deduplication preserves all core trends (latitude M2 $+4.24 >$ M1 $+2.82 >$ M0 $+2.16$~km/decade; depth median $-0.002$~m/decade; thermal niche $+0.192^\circ\text{C}$/decade, 66.6\% warming), and excluding brackish species flips M0 to $-2.23$ while M2 still recovers $+1.91$~km/decade.
+\end{itemize}
+
+\subsection{RQ5: Apache Spark Scalability and Cross-Engine Verification (B1)}
+\label{sec:res_b1}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.66\textwidth]{figures/fig_b1_spark_benchmark.png}
+\caption{Apache Spark scalability and cross-engine verification (B1/RQ5): (a)~core scaling ($1 \to 8$ threads, 43.84M rows, $3.60\times$ warm speedup), (b)~volume scaling under \texttt{local[4]} (4, 16, 32~yr), and (c)~cross-engine check against DuckDB and pandas on 3.70M rows ($8,568/8,568$ matched, $\max|\text{diff}| \le 2.83 \times 10^{-10}$).}
+\label{fig:b1}
+\end{figure*}
+
+Benchmarks ran on Ubuntu~24.04~LTS (WSL~2), Intel Core~i5-14400F (16 logical CPUs, 15.53~GiB WSL~RAM) with PySpark~4.3.0, DuckDB~2.0.1, and pandas~3.1.2 (Fig.~\ref{fig:b1}). Scaling Spark from 1 to 8 threads on the full 43,843,126-row fish table (123,842 output rows) reduces cold runtime from $26.22$~s to $7.43$~s ($3.53\times$ speedup) and warm runtime from $23.07$~s to $6.40$~s ($3.60\times$), while JVM peak RAM rises modestly from $3.21$ to $4.28$~GiB (Fig.~\ref{fig:b1}(a)). Scaling volume under \texttt{local[4]} from 9.15M (4~yr) to 27.28M (16~yr) and 43.84M rows (32~yr) sustains warm throughput of $3.53\text{M}$, $5.36\text{M}$, and $4.42\text{M}$~rows/s (Fig.~\ref{fig:b1}(b)).
+
+On an in-memory 2022--2023 verification subset (3,701,613 $\to$ 8,568 rows; Fig.~\ref{fig:b1}(c)), DuckDB ($0.21$~s cold / $0.16$~s warm, $0.27$~GiB) and pandas ($1.19$~s / $1.10$~s, $1.15$~GiB) beat Spark ($4.26$~s / $1.64$~s, $2.50$~GiB) due to fixed JVM and shuffle overhead on small slices. Crucially, all three engines match on $8,568/8,568$ keys with $\max|\text{diff}| \le 1.16 \times 10^{-12}$ (DuckDB) and $\le 2.83 \times 10^{-10}$ (pandas), confirming numerical equivalence while Spark provides a unified, cluster-portable out-of-core ETL pipeline from the raw 92.6~GiB / 256.3M-row OBIS archive through downstream SQL analytics beyond in-memory pandas limits.
+
+% ==============================================================================
+% SECTION VI: DISCUSSION AND LIMITATIONS
+% ==============================================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+\subsection{Thermal Consistency Versus Spatial Complexity}
+Our global 3D analysis reconciles regional findings at planetary scale. Consistent with Northern Hemisphere trawl syntheses by Maioli \textit{et~al.} \cite{L09} (bioRxiv preprint), realized thermal niche warming ($+0.207^\circ\text{C}$/decade) is far more coherent across taxa, estimators, and cluster uncertainty than latitudinal or depth centroids. Whereas Auber \textit{et~al.} \cite{L08} reported pervasive deepening across European shelves, our global results show deepening concentrates in NH assemblages ($+0.90$~m/decade) and vanishes at the global median ($0.00$~m/decade) once SH shoaling and effort are included. Coupling OBIS with 54-level GREP temperatures rather than 2D SST directly addresses the vertical omission noted by Oliveira \textit{et~al.} \cite{L16}, demonstrating that even with vertical adjustments, nearly half of fish series ($47.53\%$) still face thermal overshoot.
+
+\subsection{Sampling Bias, Hemispheric Divergence, and Correction Limits}
+Contrasting M0 and M2 confirms that uncorrected presence-only trends overstate statistical confidence: nearly one-third ($32.46\%$) of M0 BH-FDR-significant latitudinal trends vanish under M2, and Dataset-Cluster CIs show global spatial medians remain sensitive to dominant survey clusters. Meanwhile, V1(a) sets a vital boundary: under severe structural coverage loss, inverse-effort weighting lowers RMSE but cannot restore nominal 95\%~CI coverage. This directly informs the E2 hemispheric split: NH ($\Delta T = -0.087$) and Polar ($\Delta T = -0.269^\circ\text{C}$/decade) buffering align with poleward deepening, whereas SH acceleration ($\Delta T = +0.121^\circ\text{C}$/decade) likely mixes regional oceanography with residual sparsity given SH's $17.4\%$ record share and fewer independent datasets, with dataset-cluster CIs spanning zero in both hemispheres.
+
+\subsection{Limitations and Big Data Trade-Offs}
+Four limitations bound inference. First, presence-only records track occupancy centroids rather than biomass or persistence \cite{L07}, and record-level M2 can up-weight multi-row events (e.g., telemetry/specimen bursts), although our event-level deduplication audit confirms all global conclusions hold. Moreover, in RQ3, observed exposure uses M2 inverse-effort weights whereas the fixed baseline averages equally across unique first-5-year voxels, so a minor component of $\Delta T$ may reflect spatial weighting differences rather than purely biological movement. Second, $40.66\%$ of 3D-eligible OBIS rows fail to match GREP due to $0.25^\circ$ coastal land masking ($24.14\%$) and seafloor mismatches ($16.52\%$); this nearshore attrition likely shifts the thermal panel ($n = 2,003$) modestly toward offshore/pelagic taxa relative to the broader latitude panel ($n = 4,359$), whereas finer coastal reanalyses ($\le 1/12^\circ$) would recover nearshore species. Third, B1 underscores a pragmatic trade-off: vectorized single-node engines (DuckDB) excel on filtered in-memory slices, whereas Apache Spark provides unified, cluster-portable out-of-core ETL and SQL integration from raw 92.6~GiB Parquet archives to downstream workflows. Fourth, future work should stratify by Large Marine Ecosystems (LMEs), cross-check temperatures against EN4, and adopt event-collapsed or joint occupancy--survey models \cite{L13}.
+
+% ==============================================================================
+% SECTION VII: CONCLUSION
+% ==============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+We presented a reproducible, out-of-core Apache Spark pipeline to quantify bias-corrected 3D redistribution of global marine fishes (1993--2024). Across RQ1--RQ5: (1)~target-group effort weighting (M2) reduces latitudinal bias by 85\%, cuts null depth FPR from 100\% to 3.3\%, and eliminates opposing sign errors in V1, though it leaves sub-nominal CI coverage under severe bias or structural coverage loss; (2)~bias correction reshapes global OBIS inference (6.9--10.4\% sign reversals; 18.4--32.5\% lost M0 BH-FDR significance), leaving realized thermal niche warming ($+0.207^\circ\text{C}$/decade; cluster CI $[+0.098, +0.338]$) as the sole trend robust to dataset-cluster uncertainty; (3)~global redistribution shows no net buffering ($\Delta T = +0.011^\circ\text{C}$/decade; 47.5\% overshoot), with species-level medians suggesting Northern/Polar buffering versus Southern acceleration, though hemispheric cluster CIs span zero; (4)~OBIS fish monitoring concentrates heavily in Northern Temperate waters ($74.72\%$), yet 9/9 sensitivity variants---including event-level deduplication---preserve $\text{M2} > \text{M1} > \text{M0}$; and (5)~Apache Spark delivers $3.60\times$ warm core scaling with exact cross-engine agreement against DuckDB and pandas ($\max|\text{diff}| \le 2.83 \times 10^{-10}$). All scripts, frozen parameters (\texttt{project.json}, seed \texttt{2026}), unit tests, and outputs are structured for independent reproduction.
+
+% ==============================================================================
+% REFERENCES (IEEEtran style, 19 verified entries in references.bib)
+% ==============================================================================
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

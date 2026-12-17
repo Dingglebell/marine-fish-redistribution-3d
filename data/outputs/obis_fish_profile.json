@@ -1,0 +1,66 @@
+{
+  "fish_classes": [
+    "Teleostei",
+    "Elasmobranchii",
+    "Chondrostei",
+    "Holocephali",
+    "Myxini",
+    "Petromyzonti",
+    "Coelacanthi"
+  ],
+  "quality_overview": {
+    "n_fish_rows": 49614073,
+    "n_fish_species": 14074,
+    "n_datasets": 1538,
+    "n_valid_month": 49041153,
+    "n_valid_depth": 29984737,
+    "n_valid_both": 29823076,
+    "n_brackish_true": 19036901,
+    "n_flag_on_land": 5523048,
+    "n_shore_neg": 5523048,
+    "n_flag_depth_exceeds_bath": 1363996,
+    "n_has_coord_unc": 23473054,
+    "n_coord_unc_gt_25km": 407032,
+    "n_depth_span_gt_50m": 3452190,
+    "n_depth_span_gt_100m": 1883446,
+    "n_depth_span_gt_200m": 744496
+  },
+  "depth_distribution": {
+    "n_depth_valid": 29984737,
+    "min_depth": 0.0,
+    "max_depth": 10462.03,
+    "n_le_200m": 26701655,
+    "n_le_500m": 29322946,
+    "n_le_1000m": 29748784,
+    "n_le_1500m": 29876509,
+    "n_le_2000m": 29915089,
+    "n_le_3000m": 29950991,
+    "percentiles_m": {
+      "p25": 9.8,
+      "p50": 20.0,
+      "p75": 87.8,
+      "p90": 214.97,
+      "p95": 306.0,
+      "p99": 907.0,
+      "p99_5": 1237.5,
+      "p99_9": 3300.0
+    }
+  },
+  "cross_dataset_duplication": {
+    "n_cdd_groups": 146452,
+    "n_cdd_rows": 1742275,
+    "cdd_row_pct": 3.512
+  },
+  "species_eligibility_candidates": {
+    "total_fish_species": 14074,
+    "sp_lat_r50_y10": 5316,
+    "sp_lat_r100_y10": 4483,
+    "sp_lat_r100_y15": 4061,
+    "sp_lat_r200_y15": 3384,
+    "sp_3d_r50_y10": 3074,
+    "sp_3d_r100_y10": 2665,
+    "sp_3d_r100_y15": 2223,
+    "sp_3d_r200_y15": 1948
+  },
+  "elapsed_seconds": 81.3
+}

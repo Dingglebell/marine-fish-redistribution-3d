@@ -1,0 +1,44 @@
+{
+  "within_event_multiplicity": {
+    "total_rows": 43843126,
+    "unique_sp_event_pairs": 9351492,
+    "mean_rows_per_pair": "4.6884",
+    "pct_pairs_single_row": "68.55",
+    "pct_pairs_multi_row": "31.45",
+    "rows_in_multi_pairs": 37432667,
+    "pct_rows_in_multi_pairs": "85.38",
+    "pcts_rows_per_pair": [
+      1,
+      10,
+      21,
+      47
+    ],
+    "max_rows_per_pair": 39440
+  },
+  "event_dedup_latitude": {
+    "variant": "event_level_dedup",
+    "n_series": 4359,
+    "med_m0_km": 2.161,
+    "med_m1_km": 2.82,
+    "med_m2_km": 4.239,
+    "pct_poleward_m0": "50.81",
+    "pct_poleward_m1": "50.91",
+    "pct_poleward_m2": "51.18",
+    "pct_rev_m2": "11.33",
+    "med_abs_diff_m2": 36.09
+  },
+  "event_dedup_depth": {
+    "n_series": 2273,
+    "med_m0_depth_med": 0.191,
+    "med_m2_depth_med": -0.002,
+    "med_m0_depth_mean": 0.255,
+    "med_m2_depth_mean": 0.037
+  },
+  "event_dedup_thermal": {
+    "n_series": 2003,
+    "med_m0_temp": 0.204,
+    "med_m2_temp": 0.192,
+    "pct_warming_m2": "66.55"
+  },
+  "elapsed_seconds": 83.5
+}

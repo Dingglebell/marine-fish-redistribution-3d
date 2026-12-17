@@ -1,0 +1,61 @@
+{
+  "pyspark_version": "4.3.0",
+  "source_zip": "FishGlob_data-v2.0.1.zip",
+  "source_zip_md5": "f5810be6ff573cb955fff75a3d6ff76d",
+  "source_zip_md5_verified": true,
+  "expected_zip_md5": "f5810be6ff573cb955fff75a3d6ff76d",
+  "source_csv": "FishGlob_public_std_clean.csv.gz",
+  "outputs": {
+    "catch_parquet": "data/clean/fishglob/catch.parquet",
+    "hauls_parquet": "data/clean/fishglob/hauls.parquet",
+    "survey_year_counts_csv": "data/metadata/fishglob_survey_year_counts.csv"
+  },
+  "full_dataset": {
+    "total_records": 2833422,
+    "total_unique_hauls": 216548,
+    "min_year": 1963,
+    "max_year": 2021,
+    "n_surveys": 29,
+    "n_survey_units": 39,
+    "n_aphiaid": 2152,
+    "n_accepted_name": 2170
+  },
+  "study_period_1993_2024": {
+    "total_records": 2269245,
+    "total_unique_hauls": 164622,
+    "min_year": 1993,
+    "max_year": 2021,
+    "n_surveys": 29,
+    "n_aphiaid": 2102,
+    "note": "FISHGLOB v2.0.1 spans up to 2021 (2022-2024 absent in v2.0.1)."
+  },
+  "null_counts_full": {
+    "month": 0,
+    "day": 915402,
+    "lat": 0,
+    "lon": 0,
+    "depth_m": 66006,
+    "haul_dur": 414430,
+    "area_swept": 340358,
+    "sbt": 1326939,
+    "sst": 1244081,
+    "aphiaid": 45104,
+    "num": 157754,
+    "num_cpua": 14812,
+    "wgt_cpua": 14878
+  },
+  "class_counts_full": {
+    "Holocephali": 14641,
+    "Myxini": 8459,
+    "Elasmobranchii": 242792,
+    "Petromyzonti": 731,
+    "Chondrostei": 145,
+    "Actinopteri": 195,
+    "Teleostei": 2566459
+  },
+  "zero_abundance_audit": {
+    "num_eq_0_total": 240133,
+    "num_eq_0_but_other_abundance_positive": 238241,
+    "all_abundance_fields_zero_or_null": 9491
+  }
+}

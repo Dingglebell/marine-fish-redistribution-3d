@@ -1,0 +1,12 @@
+{
+  "script": "scripts/4_experiments/d_e1_e2_cluster_bootstrap.py",
+  "cluster_unit": "dataset_id",
+  "n_bootstrap": 200,
+  "seed": 2026,
+  "n_datasets": {
+    "lat": 1393,
+    "depth": 594,
+    "temp": 493
+  },
+  "elapsed_seconds": 37.2
+}

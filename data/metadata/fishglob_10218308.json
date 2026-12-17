@@ -1,0 +1,181 @@
+{
+  "created": "2023-11-29T10:29:31.097828+00:00",
+  "modified": "2023-11-29T10:44:35.480628+00:00",
+  "id": 10218308,
+  "conceptrecid": "7484547",
+  "doi": "10.5281/zenodo.10218308",
+  "conceptdoi": "10.5281/zenodo.7484547",
+  "doi_url": "https://doi.org/10.5281/zenodo.10218308",
+  "metadata": {
+    "title": "AquaAuma/FishGlob_data: v.2.0.1",
+    "doi": "10.5281/zenodo.10218308",
+    "publication_date": "2023-11-29",
+    "description": "<p>Fix the problem with the GSL-N flags (solved by Juliano)</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Maureaud, Aurore",
+        "affiliation": "Rutgers University",
+        "orcid": "0000-0003-4778-9443"
+      },
+      {
+        "name": "Palacios-Abrantes, Juliano",
+        "affiliation": "University of British Columbia",
+        "orcid": "0000-0001-8969-5416"
+      },
+      {
+        "name": "Kitchel, Zoë",
+        "affiliation": "Occidental College",
+        "orcid": "0000-0002-1588-3470"
+      },
+      {
+        "name": "Mannocci, Laura",
+        "affiliation": "Marine Biodiversity Exploitation and Conservation",
+        "orcid": "0000-0001-8147-8644"
+      },
+      {
+        "name": "Pinsky, Malin",
+        "affiliation": "Rutgers University",
+        "orcid": "0000-0002-8523-8952"
+      },
+      {
+        "name": "Fredston, Alexa",
+        "affiliation": "University of California, Santa Cruz",
+        "orcid": "0000-0002-5449-7054"
+      },
+      {
+        "name": "Beukhof, Esther",
+        "affiliation": "Technical University of Denmark",
+        "orcid": "0000-0002-0350-9596"
+      },
+      {
+        "name": "Forrest, Daniel",
+        "affiliation": "University of British Columbia",
+        "orcid": "0000-0002-5395-9456"
+      },
+      {
+        "name": "Frelat, Romain",
+        "affiliation": "International Livestock Research Institute"
+      },
+      {
+        "name": "Palomares, Maria L.D.",
+        "affiliation": "University of British Columbia",
+        "orcid": "0000-0001-5905-1556"
+      },
+      {
+        "name": "Pecuchet, Laurene",
+        "affiliation": "University of Tromsø",
+        "orcid": "0000-0002-8930-8786"
+      },
+      {
+        "name": "Thorson, James",
+        "affiliation": "National Oceanic and Atmospheric Administration",
+        "orcid": "0000-0001-7415-1010"
+      },
+      {
+        "name": "van Denderen, Daniël",
+        "affiliation": "Technical University of Denmark",
+        "orcid": "0000-0001-6351-0241"
+      },
+      {
+        "name": "Mérigot, Bastien",
+        "affiliation": "Marine Biodiversity Exploitation and Conservation",
+        "orcid": "0000-0001-5264-4324"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/AquaAuma/FishGlob_data/tree/v2.0.1",
+        "relation": "isSupplementTo",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ],
+    "version": "v2.0.1",
+    "resource_type": {
+      "title": "Software",
+      "type": "software"
+    },
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "relations": {
+      "version": [
+        {
+          "index": 4,
+          "is_last": false,
+          "parent": {
+            "pid_type": "recid",
+            "pid_value": "7484547"
+          }
+        }
+      ]
+    }
+  },
+  "title": "AquaAuma/FishGlob_data: v.2.0.1",
+  "links": {
+    "self": "https://zenodo.org/api/records/10218308",
+    "self_html": "https://zenodo.org/records/10218308",
+    "preview_html": "https://zenodo.org/records/10218308?preview=1",
+    "doi": "https://doi.org/10.5281/zenodo.10218308",
+    "self_doi": "https://doi.org/10.5281/zenodo.10218308",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.10218308",
+    "reserve_doi": "https://zenodo.org/api/records/10218308/draft/pids/doi",
+    "parent": "https://zenodo.org/api/records/7484547",
+    "parent_html": "https://zenodo.org/records/7484547",
+    "parent_doi": "https://doi.org/10.5281/zenodo.7484547",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.7484547",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:10218308/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:10218308/sequence/default",
+    "files": "https://zenodo.org/api/records/10218308/files",
+    "media_files": "https://zenodo.org/api/records/10218308/media-files",
+    "latest": "https://zenodo.org/api/records/10218308/versions/latest",
+    "latest_html": "https://zenodo.org/records/10218308/latest",
+    "versions": "https://zenodo.org/api/records/10218308/versions",
+    "draft": "https://zenodo.org/api/records/10218308/draft",
+    "access_links": "https://zenodo.org/api/records/10218308/access/links",
+    "access_grants": "https://zenodo.org/api/records/10218308/access/grants",
+    "access_users": "https://zenodo.org/api/records/10218308/access/users",
+    "access_request": "https://zenodo.org/api/records/10218308/access/request",
+    "access": "https://zenodo.org/api/records/10218308/access",
+    "communities": "https://zenodo.org/api/records/10218308/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/10218308/communities-suggestions",
+    "request_deletion": "https://zenodo.org/api/records/10218308/request-deletion",
+    "file_modification": "https://zenodo.org/api/records/10218308/file-modification",
+    "quota_increase": "https://zenodo.org/api/records/10218308/quota-increase",
+    "requests": "https://zenodo.org/api/records/10218308/requests"
+  },
+  "updated": "2023-11-29T10:44:35.480628+00:00",
+  "recid": "10218308",
+  "revision": 6,
+  "files": [
+    {
+      "id": "3d57aad0-d195-4443-9b6c-173632d58d6d",
+      "key": "AquaAuma/FishGlob_data-v2.0.1.zip",
+      "size": 1045084349,
+      "checksum": "md5:f5810be6ff573cb955fff75a3d6ff76d",
+      "links": {
+        "self": "https://zenodo.org/api/records/10218308/files/AquaAuma/FishGlob_data-v2.0.1.zip/content"
+      }
+    }
+  ],
+  "swh": {},
+  "owners": [
+    {
+      "id": "69332"
+    }
+  ],
+  "status": "published",
+  "stats": {
+    "downloads": 471,
+    "unique_downloads": 417,
+    "views": 1668,
+    "unique_views": 1536,
+    "version_downloads": 212,
+    "version_unique_downloads": 192,
+    "version_unique_views": 904,
+    "version_views": 983
+  },
+  "state": "done",
+  "submitted": true
+}

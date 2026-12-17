@@ -1,0 +1,10 @@
+{
+  "n_clean_1993_2024": 256255650,
+  "n_absent_1993_2024": 57874003,
+  "n_present_1993_2024": 198381647,
+  "n_marine_species": 127540470,
+  "n_valid_coord": 127540470,
+  "n_valid_month": 124395252,
+  "n_valid_depth": 59162053,
+  "n_valid_both": 57120767
+}

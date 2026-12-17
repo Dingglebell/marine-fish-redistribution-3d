@@ -1,0 +1,4 @@
+dataset_slice,year_min,year_max,n_input_rows,n_output_rows,cold_sec,warm_sec,throughput_rows_per_sec_warm,jvm_peak_ram_gb
+small_4yr_2021_2024,2021,2024,9154474,16928,2.61,2.59,3531519,6.06
+medium_16yr_2009_2024,2009,2024,27283464,66523,5.6,5.09,5363863,6.67
+full_32yr_1993_2024,1993,2024,43843126,123842,8.75,9.91,4424140,7.09

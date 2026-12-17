@@ -1,0 +1,11 @@
+metric,unit,method,n_series,n_datasets,n_bootstrap,point_median,boot_median,cluster_ci95_low,cluster_ci95_high,pct_series_ci95_excludes_zero
+Latitude,km/decade,M0,4359,1393,200,1.0774,3.5934,-12.6164,24.6367,37.81
+Latitude,km/decade,M2,4359,1393,200,3.8852,4.8876,-13.3252,24.909,35.4
+Depth (Mean),m/decade,M0,2273,594,200,0.2449,0.2357,-0.4801,1.2092,40.12
+Depth (Mean),m/decade,M2,2273,594,200,0.1313,0.1592,-0.7429,1.0108,40.96
+Thermal Niche,degC/decade,M0,2003,493,200,0.2144,0.2018,0.1087,0.3513,44.38
+Thermal Niche,degC/decade,M2,2003,493,200,0.2075,0.1918,0.0979,0.3376,43.43
+RQ3 Delta T (Global),degC/decade,M0,2003,493,200,0.0129,-0.0,-0.0965,0.1387,39.34
+RQ3 Delta T (Global),degC/decade,M2,2003,493,200,0.0106,-0.0124,-0.1059,0.1045,39.69
+RQ3 Delta T (NH),degC/decade,M2,1189,493,200,-0.0869,-0.087,-0.21,0.0197,37.76
+RQ3 Delta T (SH),degC/decade,M2,814,493,200,0.1205,0.1199,-0.1112,0.4535,42.51

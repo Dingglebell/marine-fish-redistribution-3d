@@ -1,0 +1,39 @@
+{
+  "script": "scripts/4_experiments/d_e1e2_full_stats.py",
+  "seed": 2026,
+  "km_per_deg_lat": 111.1,
+  "frozen_thresholds": {
+    "analysis_years": [
+      1993,
+      2024
+    ],
+    "early_period_years": [
+      1993,
+      2008
+    ],
+    "late_period_years": [
+      2009,
+      2024
+    ],
+    "minimum_years": 15,
+    "minimum_years_early": 5,
+    "minimum_years_late": 5
+  },
+  "series_counts": {
+    "latitude_series": 4359,
+    "latitude_species": 3410,
+    "depth_series": 2273,
+    "depth_species": 1933,
+    "temp_rq3_series": 2003,
+    "temp_rq3_species": 1728
+  },
+  "outputs": [
+    "data/outputs/e1_lat_full_stats.csv",
+    "data/outputs/e1_depth_full_stats.csv",
+    "data/outputs/e1_e2_temp_full_stats.csv",
+    "data/outputs/e1_global_summary.csv",
+    "data/outputs/e1_stratified_summary.csv",
+    "data/outputs/e2_rq3_summary.csv"
+  ],
+  "elapsed_seconds": 70.18
+}

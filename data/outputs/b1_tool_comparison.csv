@@ -1,0 +1,4 @@
+tool,subset,n_input_rows,n_output_rows,cold_sec,warm_sec,peak_ram_gb,matched_rows_vs_spark,max_abs_diff_lat_m0,max_abs_diff_lat_m1,max_abs_diff_lat_m2
+Apache Spark (local[4]),2022-2023,3701613,8568,4.26,1.64,2.5,8568,0.0,0.0,0.0
+DuckDB (4 threads),2022-2023,3701613,8568,0.21,0.16,0.27,8568,0.0,1.1581846592889633e-12,0.0
+pandas (in-memory),2022-2023,3701613,8568,1.19,1.1,1.15,8568,1.4196643860486802e-11,1.4921397450962104e-12,2.8326496703812154e-10

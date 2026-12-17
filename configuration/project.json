@@ -1,0 +1,87 @@
+{
+  "project": "Multi-Dimensional Redistribution of Global Marine Fishes (1993-2024)",
+  "processing_timezone": "UTC",
+  "analysis_years": [
+    1993,
+    2024
+  ],
+  "early_period_years": [
+    1993,
+    2008
+  ],
+  "late_period_years": [
+    2009,
+    2024
+  ],
+  "scope": "global",
+  "engine": "Apache Spark",
+  "protocol_status": "frozen",
+  "taxa": "marine fishes (7 WoRMS classes)",
+  "fish_classes": [
+    "Teleostei",
+    "Elasmobranchii",
+    "Chondrostei",
+    "Holocephali",
+    "Myxini",
+    "Petromyzonti",
+    "Coelacanthi"
+  ],
+  "grid_degrees": 0.25,
+  "window_years_candidate": 5,
+  "exclude_on_land": true,
+  "exclude_depth_exceeds_bath": true,
+  "minimum_records": 100,
+  "minimum_events": 20,
+  "minimum_years": 15,
+  "minimum_years_early": 5,
+  "minimum_years_late": 5,
+  "coordinate_tolerance_m": 25000,
+  "depth_tolerance_m": 100,
+  "effort_weight_cap": "p99",
+  "effort_weight_cap_sensitivity": "cap=0.5 (OBIS) / p95 (V1)",
+  "effort_weight_cap_note": "On OBIS integer effort_events >= 1, p99 of w=1/effort equals 1.0 (natural upper bound) and sensitivity tests LEAST(1/effort, 0.5); V1 validation caps inverse-effort weights at quantile 0.95.",
+  "obis_snapshot": {
+    "raw_parquet_files": 7493,
+    "raw_size_gib": 93,
+    "clean_1993_2024_rows": 256255650,
+    "clean_1993_2024_absent_rows": 57874003,
+    "clean_1993_2024_present_rows": 198381647,
+    "clean_parquet_files": 123,
+    "clean_size_gb": 18.91,
+    "fish_presence_valid_coord_rows": 49614073,
+    "fish_species_total": 14074,
+    "fish_datasets_total": 1538,
+    "fish_cdd_groups": 146452,
+    "fish_cdd_rows": 1742275,
+    "fish_cdd_row_pct": 3.512,
+    "obis_fish_clean_rows": 43843126,
+    "grid_regions_cells": 61318,
+    "species_in_obis_fish": 13465,
+    "eligible_species_lat": 3607,
+    "eligible_species_depth": 2070,
+    "eligible_species_3d": 2045
+  },
+  "grep": {
+    "product_id": "GLOBAL_MULTIYEAR_PHY_ENS_001_031",
+    "dataset_id_from_manual": "cmems_mod_glo_phy-mnstd_my_0.25deg_P1M-m",
+    "variables": [
+      "thetao_mean",
+      "thetao_std"
+    ],
+    "grid_center_offset_deg": 0.0,
+    "grid_centers_verified": "0.00/0.25/0.50/0.75",
+    "max_depth_m": 2000,
+    "max_depth_coverage_pct": 99.77
+  },
+  "fishglob": {
+    "record": 10218308,
+    "version": "v2.0.1",
+    "zip_md5": "f5810be6ff573cb955fff75a3d6ff76d"
+  },
+  "temperature_source": "GREP",
+  "environment": {
+    "java_major": 21,
+    "python_target": "3.12",
+    "pyspark_target": "4.3.0"
+  }
+}

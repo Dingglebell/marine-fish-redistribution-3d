@@ -1,0 +1,1821 @@
+{
+  "config_source": "configuration/project.json",
+  "product_id": "GLOBAL_MULTIYEAR_PHY_ENS_001_031",
+  "dataset_id": "cmems_mod_glo_phy-mnstd_my_0.25deg_P1M-m",
+  "variables": [
+    "thetao_mean",
+    "thetao_std"
+  ],
+  "year_range_target": [
+    2023,
+    2024
+  ],
+  "depth_range_target_m": [
+    0.0,
+    2000.0
+  ],
+  "output_parquet_root": "data/clean/grep/grep_clean.parquet",
+  "static_mask_parquet": "data/clean/grep/grep_static_mask_0_2000m.parquet",
+  "partition_scheme": "Hive partitionBy(year): year=YYYY/grep_thetao_YYYY.parquet",
+  "stored_rows_policy": "Valid ocean cells only in yearly partitions; static 3D land/below-seafloor mask stored separately in grep_static_mask_0_2000m.parquet",
+  "catalogue_check": null,
+  "completed_years_count": 32,
+  "total_valid_rows": 13061890176,
+  "total_masked_cells": 7272660864,
+  "total_parquet_bytes": 112894995574,
+  "duplicate_keys": 0,
+  "years": [
+    {
+      "year": 1993,
+      "raw_file": "grep_thetao_1993.nc",
+      "raw_size_bytes": 5083673750,
+      "raw_sha256": "5d55432dd7e72ae1a55d5da17b5be6980680ae43303d1360c284ce132d793fd7",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=1993/grep_thetao_1993.parquet",
+      "parquet_size_bytes": 4129704553,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -3.310455322265625,
+        35.94949722290039
+      ],
+      "thetao_std_range": [
+        0.0001887085527414456,
+        8.253355026245117
+      ],
+      "elapsed_seconds": 139.89
+    },
+    {
+      "year": 1994,
+      "raw_file": "grep_thetao_1994.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "5b3375de83cf3598e3c7f011d0525576cd2d828a4b3b151a19df476a1d35b6a8",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=1994/grep_thetao_1994.parquet",
+      "parquet_size_bytes": 3506447948,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.507874011993408,
+        35.49734115600586
+      ],
+      "thetao_std_range": [
+        0.00018281207303516567,
+        8.210051536560059
+      ],
+      "elapsed_seconds": 173.62
+    },
+    {
+      "year": 1995,
+      "raw_file": "grep_thetao_1995.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "47e71b45ea2ee692bb3c46e27a58253554c3833c4968ea5cc18e07f17268dd70",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=1995/grep_thetao_1995.parquet",
+      "parquet_size_bytes": 3506501946,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.093472480773926,
+        35.9430046081543
+      ],
+      "thetao_std_range": [
+        0.00025481529883109033,
+        8.227362632751465
+      ],
+      "elapsed_seconds": 177.61
+    },
+    {
+      "year": 1996,
+      "raw_file": "grep_thetao_1996.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "f7ea1fbc61eb2bc889aa448e9ff832a6d502807a7ccc1b4e767ec6035d1e659d",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=1996/grep_thetao_1996.parquet",
+      "parquet_size_bytes": 3507433057,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.0677740573883057,
+        35.95931625366211
+      ],
+      "thetao_std_range": [
+        0.0002934604708570987,
+        8.34621810913086
+      ],
+      "elapsed_seconds": 168.7
+    },
+    {
+      "year": 1997,
+      "raw_file": "grep_thetao_1997.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "f8fac4b74d8fe29d276afdd14f61e15f1316b97e54bbc25dfc01d90df3a0051b",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=1997/grep_thetao_1997.parquet",
+      "parquet_size_bytes": 3506287733,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.1525790691375732,
+        35.887813568115234
+      ],
+      "thetao_std_range": [
+        0.000162020543939434,
+        9.939831733703613
+      ],
+      "elapsed_seconds": 162.36
+    },
+    {
+      "year": 1998,
+      "raw_file": "grep_thetao_1998.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "300ecc3034fba99c3bcba38dcc0f8088b26681649f7ab07b073d8abeaa0cc25e",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=1998/grep_thetao_1998.parquet",
+      "parquet_size_bytes": 3506819117,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -3.2970941066741943,
+        36.50088119506836
+      ],
+      "thetao_std_range": [
+        0.00012173551658634096,
+        8.581401824951172
+      ],
+      "elapsed_seconds": 163.41
+    },
+    {
+      "year": 1999,
+      "raw_file": "grep_thetao_1999.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "855cdcb7e816271fd96b00608388bbf5f11ba0225882cd57cbb36212fe6da604",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=1999/grep_thetao_1999.parquet",
+      "parquet_size_bytes": 3507239136,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.1992979049682617,
+        35.60004425048828
+      ],
+      "thetao_std_range": [
+        0.0001751040981616825,
+        9.637782096862793
+      ],
+      "elapsed_seconds": 170.35
+    },
+    {
+      "year": 2000,
+      "raw_file": "grep_thetao_2000.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "f51eb95768cf81d1af2fca618db8e9b17981b3585198270126c07b259d42ff91",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2000/grep_thetao_2000.parquet",
+      "parquet_size_bytes": 3507483331,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.3153271675109863,
+        35.88066482543945
+      ],
+      "thetao_std_range": [
+        0.0002388202992733568,
+        8.223596572875977
+      ],
+      "elapsed_seconds": 161.27
+    },
+    {
+      "year": 2001,
+      "raw_file": "grep_thetao_2001.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "fb0ac2594002e3a7b9b504e6f2779d468c5bfe3834e0958d85cdfe854bded5fd",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2001/grep_thetao_2001.parquet",
+      "parquet_size_bytes": 3508023155,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -3.048962354660034,
+        35.85444259643555
+      ],
+      "thetao_std_range": [
+        0.0001632479834370315,
+        8.50929069519043
+      ],
+      "elapsed_seconds": 166.82
+    },
+    {
+      "year": 2002,
+      "raw_file": "grep_thetao_2002.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "429bfef5568cb6429f2ca024e093d6299f753a6ba0fb3b6971a736829687c6b8",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2002/grep_thetao_2002.parquet",
+      "parquet_size_bytes": 3507699210,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.168820381164551,
+        35.78316116333008
+      ],
+      "thetao_std_range": [
+        0.0001847844396252185,
+        10.018827438354492
+      ],
+      "elapsed_seconds": 164.4
+    },
+    {
+      "year": 2003,
+      "raw_file": "grep_thetao_2003.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "b3f6055c2e62b87deab88715987ca590dd51add595ee1f11e28dac82388077da",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2003/grep_thetao_2003.parquet",
+      "parquet_size_bytes": 3507961870,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.309011459350586,
+        35.35322570800781
+      ],
+      "thetao_std_range": [
+        0.00018435527454130352,
+        8.861019134521484
+      ],
+      "elapsed_seconds": 142.77
+    },
+    {
+      "year": 2004,
+      "raw_file": "grep_thetao_2004.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "7f4af0d0f1a64767549b1e42f1d40200333288d0069399df1746f1e7b6e31fb2",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2004/grep_thetao_2004.parquet",
+      "parquet_size_bytes": 3508102429,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.8185720443725586,
+        35.195526123046875
+      ],
+      "thetao_std_range": [
+        0.00017509382450953126,
+        8.657733917236328
+      ],
+      "elapsed_seconds": 147.29
+    },
+    {
+      "year": 2005,
+      "raw_file": "grep_thetao_2005.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "3b5a7f2fef6c15eae5750d0310ef1cd892438e712730a22e66e1dad40fd6d4c2",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2005/grep_thetao_2005.parquet",
+      "parquet_size_bytes": 3508830244,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.0964813232421875,
+        35.1506233215332
+      ],
+      "thetao_std_range": [
+        0.00018991439719684422,
+        8.412900924682617
+      ],
+      "elapsed_seconds": 76.82
+    },
+    {
+      "year": 2006,
+      "raw_file": "grep_thetao_2006.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "3d27353c27b7b05d369af43fa50b34c619420c102393ffea5dd8310486b14d9c",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2006/grep_thetao_2006.parquet",
+      "parquet_size_bytes": 3509458708,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -3.1150453090667725,
+        36.15202713012695
+      ],
+      "thetao_std_range": [
+        0.000180619113962166,
+        8.332266807556152
+      ],
+      "elapsed_seconds": 77.05
+    },
+    {
+      "year": 2007,
+      "raw_file": "grep_thetao_2007.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "ab1f445546312487abc9024e9f9203ca1535a492bdbcd7b9968a74dbadb5d7cf",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2007/grep_thetao_2007.parquet",
+      "parquet_size_bytes": 3510536255,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.7096242904663086,
+        36.26979064941406
+      ],
+      "thetao_std_range": [
+        0.00018007999460678548,
+        8.416070938110352
+      ],
+      "elapsed_seconds": 86.47
+    },
+    {
+      "year": 2008,
+      "raw_file": "grep_thetao_2008.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "09e37521941b596271ee757ab0c65a0f42a02fcd720b307ef9f085a004c43e03",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2008/grep_thetao_2008.parquet",
+      "parquet_size_bytes": 3511070679,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -3.0130972862243652,
+        35.93000793457031
+      ],
+      "thetao_std_range": [
+        0.00020021345699205995,
+        8.169515609741211
+      ],
+      "elapsed_seconds": 77.82
+    },
+    {
+      "year": 2009,
+      "raw_file": "grep_thetao_2009.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "b856857e22c8330cfd2245c6551c8766bd3047ac0abb8cdb7bcd0e6f7f88655b",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2009/grep_thetao_2009.parquet",
+      "parquet_size_bytes": 3509850502,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.8108668327331543,
+        35.21175003051758
+      ],
+      "thetao_std_range": [
+        0.00018870587518904358,
+        8.766730308532715
+      ],
+      "elapsed_seconds": 75.88
+    },
+    {
+      "year": 2010,
+      "raw_file": "grep_thetao_2010.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "df5f8043a3bec8f8fdff97026081c78fff70f9537f399a9a9ac51526ffd590a5",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2010/grep_thetao_2010.parquet",
+      "parquet_size_bytes": 3509637766,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.55804443359375,
+        36.91757583618164
+      ],
+      "thetao_std_range": [
+        0.00012351969780866057,
+        10.592663764953613
+      ],
+      "elapsed_seconds": 78.82
+    },
+    {
+      "year": 2011,
+      "raw_file": "grep_thetao_2011.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "260aac403944830a4f1ed4fa79d9d2228aec2fc1503b78d0c05a4e2c1b82fe1a",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2011/grep_thetao_2011.parquet",
+      "parquet_size_bytes": 3509265644,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.887859582901001,
+        35.36405944824219
+      ],
+      "thetao_std_range": [
+        0.00017649572691880167,
+        8.344162940979004
+      ],
+      "elapsed_seconds": 75.08
+    },
+    {
+      "year": 2012,
+      "raw_file": "grep_thetao_2012.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "6cb05cae2f310bb3ef43a6aba49f10e2e914f1279f2c6930c8ab78a2480ed800",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2012/grep_thetao_2012.parquet",
+      "parquet_size_bytes": 3509446754,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.1831469535827637,
+        35.858272552490234
+      ],
+      "thetao_std_range": [
+        0.00017036682402249426,
+        11.03672981262207
+      ],
+      "elapsed_seconds": 90.88
+    },
+    {
+      "year": 2013,
+      "raw_file": "grep_thetao_2013.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "933bc13b39af11deec71c90a31a76219633b55697d3b854d204e23ddc1f4230d",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2013/grep_thetao_2013.parquet",
+      "parquet_size_bytes": 3509059864,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.6512694358825684,
+        35.756656646728516
+      ],
+      "thetao_std_range": [
+        0.00021021369320806116,
+        8.783342361450195
+      ],
+      "elapsed_seconds": 97.88
+    },
+    {
+      "year": 2014,
+      "raw_file": "grep_thetao_2014.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "278d51c0cb4c812313d82ba37b9afd0782d12cc8686c6bd5c7a6ad50423cd5d3",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2014/grep_thetao_2014.parquet",
+      "parquet_size_bytes": 3508999165,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.590074062347412,
+        36.740211486816406
+      ],
+      "thetao_std_range": [
+        0.00015175840235315263,
+        9.393829345703125
+      ],
+      "elapsed_seconds": 102.58
+    },
+    {
+      "year": 2015,
+      "raw_file": "grep_thetao_2015.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "3937972a1d323b477b777c8053c95f46f5a43e1e31a746feca98c715ca80e0d4",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2015/grep_thetao_2015.parquet",
+      "parquet_size_bytes": 3508143008,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.1464931964874268,
+        35.78797912597656
+      ],
+      "thetao_std_range": [
+        0.0002137030242010951,
+        8.83276653289795
+      ],
+      "elapsed_seconds": 91.86
+    },
+    {
+      "year": 2016,
+      "raw_file": "grep_thetao_2016.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "bf8fe4346856bb3b5a9be9caeab12c90769501a755c0323cbb84c4aa03bbe62f",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2016/grep_thetao_2016.parquet",
+      "parquet_size_bytes": 3508660186,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -3.2351038455963135,
+        36.19175720214844
+      ],
+      "thetao_std_range": [
+        0.00023210892686620355,
+        8.543142318725586
+      ],
+      "elapsed_seconds": 114.73
+    },
+    {
+      "year": 2017,
+      "raw_file": "grep_thetao_2017.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "e6bd1f42facdd40c8a7c04e0b5d24708032325075428988a66ba382adc51604f",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2017/grep_thetao_2017.parquet",
+      "parquet_size_bytes": 3509318117,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.9348926544189453,
+        36.3511962890625
+      ],
+      "thetao_std_range": [
+        0.00021747598657384515,
+        8.370875358581543
+      ],
+      "elapsed_seconds": 102.69
+    },
+    {
+      "year": 2018,
+      "raw_file": "grep_thetao_2018.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "703640808d8143629b8e95c4ace2d10b0de492d59e1e82404ba0773702dc9a40",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2018/grep_thetao_2018.parquet",
+      "parquet_size_bytes": 3509234452,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.2707717418670654,
+        35.26325607299805
+      ],
+      "thetao_std_range": [
+        0.00018477831326890737,
+        8.35247802734375
+      ],
+      "elapsed_seconds": 89.44
+    },
+    {
+      "year": 2019,
+      "raw_file": "grep_thetao_2019.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "271d7de9a414cbf08f0583e47a2f2dd9e787e3037d1dcf699b1b27d9b646e8d5",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2019/grep_thetao_2019.parquet",
+      "parquet_size_bytes": 3508451453,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.188535213470459,
+        35.65162658691406
+      ],
+      "thetao_std_range": [
+        0.00021457544062286615,
+        8.426229476928711
+      ],
+      "elapsed_seconds": 85.89
+    },
+    {
+      "year": 2020,
+      "raw_file": "grep_thetao_2020.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "6cfd742c1ab205fb7668cb3c328d2d37a2156c6944fdd2cd1e38667bb09e6e67",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2020/grep_thetao_2020.parquet",
+      "parquet_size_bytes": 3509389286,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.4601852893829346,
+        36.74634552001953
+      ],
+      "thetao_std_range": [
+        0.00024209721595980227,
+        8.37967300415039
+      ],
+      "elapsed_seconds": 83.22
+    },
+    {
+      "year": 2021,
+      "raw_file": "grep_thetao_2021.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "9929b26802c9b49820c8a43414349e33231574332eb89a2faafcb51f2e541f0c",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2021/grep_thetao_2021.parquet",
+      "parquet_size_bytes": 3509960079,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.1887760162353516,
+        35.82017135620117
+      ],
+      "thetao_std_range": [
+        0.00022648375306744128,
+        10.409516334533691
+      ],
+      "elapsed_seconds": 97.26
+    },
+    {
+      "year": 2022,
+      "raw_file": "grep_thetao_2022.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "e1805982bc5280584c208c8130f9cd68ba44fb1ec1bf18ed840fae563ae0dd0a",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2022/grep_thetao_2022.parquet",
+      "parquet_size_bytes": 3509921300,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.515843152999878,
+        36.04399108886719
+      ],
+      "thetao_std_range": [
+        0.00022580992663279176,
+        8.335928916931152
+      ],
+      "elapsed_seconds": 98.56
+    },
+    {
+      "year": 2023,
+      "raw_file": "grep_thetao_2023.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "6fd03fb90819d8b8e18e7eb2d8673c251d1eb57c4a682e19e97434351efc588e",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2023/grep_thetao_2023.parquet",
+      "parquet_size_bytes": 3508214046,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -2.669265031814575,
+        36.7897834777832
+      ],
+      "thetao_std_range": [
+        0.0002095173840643838,
+        8.401703834533691
+      ],
+      "elapsed_seconds": 109.83
+    },
+    {
+      "year": 2024,
+      "raw_file": "grep_thetao_2024.nc",
+      "raw_size_bytes": 5083673532,
+      "raw_sha256": "2960abf570efeeaf0a69a94ac3b0eb5dbae2eb24a3140e439b864766ae55461d",
+      "parquet_file": "data/clean/grep/grep_clean.parquet/year=2024/grep_thetao_2024.parquet",
+      "parquet_size_bytes": 3507844581,
+      "shape_t_d_y_x": [
+        12,
+        54,
+        681,
+        1440
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "n_depth_levels": 54,
+      "depth_range_m": [
+        0.50576,
+        1945.29553
+      ],
+      "lat_range": [
+        -80.0,
+        90.0
+      ],
+      "lon_range": [
+        -180.0,
+        179.75
+      ],
+      "n_total_cells": 635454720,
+      "n_valid_rows": 408184068,
+      "n_masked_cells": 227270652,
+      "duplicate_keys": 0,
+      "thetao_mean_units": "degrees_C",
+      "thetao_std_units": "degrees_C",
+      "thetao_mean_range": [
+        -3.0234429836273193,
+        36.69984817504883
+      ],
+      "thetao_std_range": [
+        0.00021835797815583646,
+        8.747285842895508
+      ],
+      "elapsed_seconds": 105.82
+    }
+  ]
+}

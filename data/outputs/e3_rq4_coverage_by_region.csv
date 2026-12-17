@@ -1,0 +1,7 @@
+region_band,hemisphere,lat_zone,n_rows,pct_global_rows,n_species_total,n_species_elig_lat,n_species_elig_depth,n_species_elig_3d,n_datasets,n_grid_cells,pct_month_valid,pct_depth_clean_ok,pct_3d_ready
+NH_Temperate,NH,Temperate,32761459,74.72,6326,2683,1686,1667,967,22716,99.29,58.07,58.05
+SH_Temperate,SH,Temperate,5275361,12.03,5292,2194,1253,1239,188,8066,99.97,72.54,72.52
+SH_Tropical,SH,Tropical,2335843,5.33,6846,2177,1158,1140,228,8655,93.45,66.47,61.55
+NH_Polar,NH,Polar,2001431,4.56,767,508,433,433,109,10722,97.72,46.65,46.61
+NH_Tropical,NH,Tropical,1440140,3.28,7310,2324,1309,1290,276,9545,98.79,62.39,61.64
+SH_Polar,SH,Polar,28892,0.07,167,51,33,33,41,1334,99.76,61.19,61.16

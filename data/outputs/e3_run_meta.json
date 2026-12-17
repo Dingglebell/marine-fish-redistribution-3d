@@ -1,0 +1,28 @@
+{
+  "script": "scripts/4_experiments/d_e3_coverage_sensitivity.py",
+  "top3_datasets_dropped": [
+    {
+      "rank": 1,
+      "dataset_id": "730e0918-43bb-496a-8126-f3a5849316fe",
+      "pct_total_rows": 17.94
+    },
+    {
+      "rank": 2,
+      "dataset_id": "d699c885-2124-450f-8e87-e529c3a9cdf9",
+      "pct_total_rows": 7.13
+    },
+    {
+      "rank": 3,
+      "dataset_id": "9b2187a3-a806-463a-9324-32cd8254ba39",
+      "pct_total_rows": 6.09
+    }
+  ],
+  "outputs": [
+    "data/outputs/e3_rq4_coverage_by_region.csv",
+    "data/outputs/e3_rq4_coverage_by_class.csv",
+    "data/outputs/e3_rq4_coverage_by_year.csv",
+    "data/outputs/e3_rq4_grep_match_audit.csv",
+    "data/outputs/e3_top_datasets.csv",
+    "data/outputs/e3_sensitivity_summary.csv"
+  ]
+}

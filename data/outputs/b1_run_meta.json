@@ -1,0 +1,18 @@
+{
+  "script": "scripts/4_experiments/d_b1_sparkEfficiencyMeasure.py",
+  "hardware": {
+    "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "cpu_model": "Intel(R) Core(TM) i5-14400F",
+    "logical_cpus": 16,
+    "wsl_ram_gb": 15.53,
+    "python_version": "3.12.3",
+    "pyspark_version": "4.3.0",
+    "duckdb_version": "2.0.1",
+    "pandas_version": "3.1.2"
+  },
+  "outputs": [
+    "data/outputs/b1_spark_scaling.csv",
+    "data/outputs/b1_data_scaling.csv",
+    "data/outputs/b1_tool_comparison.csv"
+  ]
+}

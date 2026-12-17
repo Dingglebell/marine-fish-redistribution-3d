@@ -1,0 +1,29 @@
+{
+  "experiment": "V1a_FISHGLOB_controlled_degradation",
+  "fishglob_version": "v2.0.1",
+  "n_surveys": 13,
+  "surveys": [
+    "BITS",
+    "EBS",
+    "EVHOE",
+    "GMEX",
+    "GSL-N",
+    "IE-IGFS",
+    "NEUS",
+    "NS-IBTS",
+    "Nor-BTS",
+    "SCS",
+    "SP-PORC",
+    "SWC-IBTS",
+    "WCANN"
+  ],
+  "n_species_survey_pairs": 120,
+  "scenarios": [
+    "lat_time_bias",
+    "depth_time_bias",
+    "combined_bias"
+  ],
+  "n_bootstrap": 100,
+  "effort_cap_quantile": 0.95,
+  "seed": 2026
+}

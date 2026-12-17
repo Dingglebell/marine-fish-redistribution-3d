@@ -1,0 +1,12 @@
+# Tested with Python 3.12 and OpenJDK 21
+pyspark==4.3.0
+duckdb
+pandas
+pyarrow
+copernicusmarine
+xarray
+netCDF4
+scipy
+statsmodels
+matplotlib
+pytest

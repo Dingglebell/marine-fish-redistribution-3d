@@ -1,0 +1,25 @@
+{
+  "experiment": "V1b_known_trend_simulation",
+  "trend_regimes": {
+    "null_zero": {
+      "lat_slope_dec": 0.0,
+      "depth_slope_dec": 0.0
+    },
+    "poleward_deep": {
+      "lat_slope_dec": 0.6,
+      "depth_slope_dec": 15.0
+    },
+    "equator_shoal": {
+      "lat_slope_dec": -0.6,
+      "depth_slope_dec": -15.0
+    }
+  },
+  "bias_strengths": {
+    "moderate_bias": 1.4,
+    "strong_bias": 2.4
+  },
+  "n_replicates_per_cell": 30,
+  "n_bootstrap": 100,
+  "effort_cap_quantile": 0.95,
+  "seed": 2026
+}
