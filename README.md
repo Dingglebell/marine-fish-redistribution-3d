@@ -1,4 +1,4 @@
-# Multi-Dimensional Redistribution of Global Marine Fishes Under Ocean Warming (1993–2024)
+# Multi-Dimensional Redistribution of Global Marine Fishes Under Ocean Warming: A Bias-Corrected Multidecadal Analysis
 
 **Authors:**
 - **Dinh Cong Pham** — University of Information Technology, VNU-HCM ([ORCID: 0009-0009-3247-8352](https://orcid.org/0009-0009-3247-8352))
