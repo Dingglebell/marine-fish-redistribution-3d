@@ -10,9 +10,9 @@ To re-run the full Apache Spark pipeline, you can either **download the pre-proc
 
 Download the compressed clean dataset archive containing all intermediate Parquet tables required to run Stages 3–4 (metric estimation, validation V1, global 3D trends E1/E2, sensitivity E3, and Spark benchmark B1):
 
-- **Download link:** `[INSERT_GOOGLE_DRIVE_OR_ZENODO_URL_HERE]`
+- **Google Drive folder (`marine-fish-redistribution-3d-clean-data`):** https://drive.google.com/drive/folders/1GcHRYJI34d4tCxwYwu_OpsdHceFXiqor?usp=sharing
 - **Archive filename:** `marine_range_shifts_clean_data.zip`
-- **SHA-256 checksum:** `[INSERT_SHA256_AFTER_ZIPPING]`
+- **SHA-256 checksum:** `90e1ef3bbf425f99828ab656774b72e696e1bb607f52b961a136eb617ec08d81`
 
 ### Archive Contents & Target Paths
 
@@ -39,6 +39,9 @@ data/
 
 Extraction command (from the repository root):
 ```bash
+# Optional integrity check (expected: 90e1ef3bbf425f99828ab656774b72e696e1bb607f52b961a136eb617ec08d81)
+sha256sum marine_range_shifts_clean_data.zip
+
 unzip -q marine_range_shifts_clean_data.zip -d .
 ```
 
