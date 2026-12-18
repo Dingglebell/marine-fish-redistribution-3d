@@ -1,0 +1,9 @@
+# Normalize text line endings to LF across Linux/WSL and Windows
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.pdf binary
+*.parquet binary
+*.zip binary

@@ -78,7 +78,7 @@ dfToWrite = (
 
 
 
-#Ghi bảng sau khi filter cac truong can thiet tu df
+#Ghi bảng sau khi filter cac truong can thiet, cac dong can thiet
 dfToWrite.write.mode("overwrite").partitionBy("year").parquet("data/clean/obis_fish")
 
 

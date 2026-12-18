@@ -24,7 +24,7 @@ import pandas as pd
 from scipy import stats
 from statsmodels.stats.multitest import multipletests
 
-KM_PER_DEG_LAT = 111.32
+KM_PER_DEG_LAT = 111.1
 
 
 @dataclass(frozen=True)

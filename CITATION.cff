@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this software, pipeline, or derived outputs, please cite this work as below."
+type: software
+title: "Multi-Dimensional Redistribution of Global Marine Fishes Under Ocean Warming: A Bias-Corrected Multidecadal Analysis (1993-2024)"
+authors:
+  - family-names: Pham
+    given-names: Dinh Cong
+    email: 24520306@gm.uit.edu.vn
+    affiliation: "University of Information Technology, Viet Nam National University Ho Chi Minh City"
+    orcid: "https://orcid.org/0009-0009-3247-8352"
+  - family-names: Nguyen
+    given-names: Han Thi Quynh
+    email: 24520013@gm.uit.edu.vn
+    affiliation: "University of Information Technology, Viet Nam National University Ho Chi Minh City"
+    orcid: "https://orcid.org/0009-0000-0042-8523"
+  - family-names: Nguyen Ho Duy
+    given-names: Tri
+    email: trinhd@uit.edu.vn
+    affiliation: "University of Information Technology, Viet Nam National University Ho Chi Minh City"
+    orcid: "https://orcid.org/0000-0003-0643-1525"
+  - family-names: Nguyen
+    given-names: Tri
+    email: tringuyen@uit.edu.vn
+    affiliation: "University of Information Technology, Viet Nam National University Ho Chi Minh City"
+    orcid: "https://orcid.org/0000-0002-5220-1862"
+repository-code: "https://github.com/Dingglebell/marine-fish-redistribution-3d"
+license: MIT
+keywords:
+  - marine fish redistribution
+  - sampling-bias correction
+  - realized thermal niche
+  - Apache Spark
+  - OBIS
+  - Copernicus GREP
+  - FISHGLOB
+  - 3D ocean warming

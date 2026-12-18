@@ -1,12 +1,14 @@
-# Tested with Python 3.12 and OpenJDK 21
+# Verified Python environment (Python 3.12, OpenJDK 21)
 pyspark==4.3.0
-duckdb
-pandas
-pyarrow
+duckdb==2.0.1
+pandas==3.1.2
+pyarrow==26.0.1
+scipy==1.18.1
+statsmodels==0.15.0
+matplotlib==3.11.2
+pytest==9.2.0
+
+# Copernicus Marine GREP download & NetCDF processing
 copernicusmarine
 xarray
 netCDF4
-scipy
-statsmodels
-matplotlib
-pytest

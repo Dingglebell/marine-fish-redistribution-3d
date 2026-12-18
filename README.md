@@ -1,19 +1,22 @@
 # Multi-Dimensional Redistribution of Global Marine Fishes Under Ocean Warming (1993–2024)
 
-**Authors:** Dinh C. Pham and Han Q. Nguyen-Thi  
-*Faculty of Information Systems, University of Information Technology, Vietnam National University Ho Chi Minh City*
+**Authors:**
+- **Dinh Cong Pham** — University of Information Technology, VNU-HCM ([ORCID: 0009-0009-3247-8352](https://orcid.org/0009-0009-3247-8352))
+- **Han Thi Quynh Nguyen** — University of Information Technology, VNU-HCM ([ORCID: 0009-0000-0042-8523](https://orcid.org/0009-0000-0042-8523))
+- **Tri Nguyen Ho Duy** — University of Information Technology, VNU-HCM ([ORCID: 0000-0003-0643-1525](https://orcid.org/0000-0003-0643-1525))
+- **Tri Nguyen** — University of Information Technology, VNU-HCM ([ORCID: 0000-0002-5220-1862](https://orcid.org/0000-0002-5220-1862))
 
-An end-to-end, reproducible **Apache Spark** pipeline quantifying multidecadal (1993–2024) marine fish redistribution across **poleward latitude**, **depth**, and **3D realized thermal niche**, with explicit sampling-bias correction, validation on standardized trawl surveys and known-trend simulations, and thermal-buffering evaluation against fixed 3D warming baselines.
+An end-to-end, reproducible, out-of-core **Apache Spark** pipeline quantifying multidecadal (1993–2024) marine fish redistribution across **poleward latitude**, **depth**, and **3D realized thermal niche**, with explicit sampling-bias correction, validation on standardized bottom-trawl surveys and known-trend simulations, and thermal-buffering evaluation against fixed 3D warming baselines.
 
 ---
 
 ## Key Highlights
 
-- **Global 3D Data Integration:** Processes `256.3M` cleaned OBIS records (`43.8M` quality-filtered marine fish records across 7 WoRMS classes), `38.4M` 3D Copernicus GREP monthly ocean temperature cells (`0–2,000 m`, derived from `13.06B` global ocean cells), and `2.83M` FISHGLOB v2.0.1 bottom-trawl records.
+- **Global 3D Data Integration:** Processes `256.3M` cleaned OBIS records (`43.8M` quality-filtered marine fish records across 7 WoRMS classes), `38.4M` 3D Copernicus GREP monthly ocean temperature cells (`0–2,000 m`, masked from `13.06B` global ocean cells), and `2.83M` FISHGLOB v2.0.1 bottom-trawl records.
 - **Bias-Correction Estimators:** Compares uncorrected baselines (**M0**), `0.25°` grid–year balancing (**M1**), and target-group inverse-effort weighting (**M2**) under frozen eligibility thresholds (`configuration/project.json`).
-- **Validation (V1):** Under strong simulated sampling bias, M2 reduces latitudinal bias by `85%` and null depth false-positive rates from `100%` to `3.3%`; degraded FISHGLOB benchmarks identify structural coverage limits where reweighting alone cannot recover lost spatial extent.
-- **Global 3D Redistribution & Thermal Buffering (E1–E2):** Moving from M0 to M2 reverses up to `10.4%` of trend signs and eliminates `18.4–32.5%` of uncorrected significant trends. After dataset-cluster bootstrap uncertainty quantification, realized thermal niche warming (`+0.21 °C/decade`, 95% CI `[+0.10, +0.34]`) is the sole robust global signal, with no net global thermal buffering (`47.5%` overshoot).
-- **Robustness & Scalability (E3 & B1):** All `9/9` sensitivity variants preserve the ordering `M2 > M1 > M0`, and Apache Spark achieves `3.6×` speedup (`1 → 8` cores) with exact numerical agreement (`0.0` discrepancy) against DuckDB and pandas.
+- **Validation (V1):** Under strong simulated sampling bias, M2 reduces latitudinal bias by `85%` and null depth false-positive rates from `100%` to `3.3%` (while strong-bias latitudinal CI coverage remains sub-nominal), and degraded FISHGLOB trawl benchmarks demonstrate that effort weighting cannot overcome severe structural coverage loss.
+- **Global 3D Redistribution & Thermal Buffering (E1–E2):** Moving from M0 to M2 reverses up to `10.3%` of trend signs and removes BH-FDR significance from `18.4–32.5%` of M0-significant series. Once dataset-cluster uncertainty is accounted for, realized thermal niche warming (`+0.21 °C/decade`; 95% CI `[+0.10, +0.34]`) is the sole robust global signal, whereas global poleward shifts split nearly 50/50 across species. Observed shifts yield no net global thermal buffering (`47.5%` overshoot), with species-level medians diverging between Northern/Polar buffering and Southern acceleration while hemispheric dataset-cluster CIs span zero amid Northern Temperate data skew (`74.7%`).
+- **Robustness & Scalability (E3 & B1):** All `9/9` sensitivity variants—including event-level deduplication—consistently shift global latitude medians poleward (`M2 > M1 > M0`), and Apache Spark achieves `3.6×` core scaling (`1 → 8` cores) with agreement within floating-point tolerance (`max |diff| ≤ 2.83 × 10⁻¹⁰`) against DuckDB and pandas.
 
 ---
 
@@ -26,17 +29,19 @@ An end-to-end, reproducible **Apache Spark** pipeline quantifying multidecadal (
 ├── data/
 │   ├── README.md                              # Primary data provenance + cleaned archive download guide
 │   ├── metadata/                              # Dataset audits, GREP specs, and OBIS license registry
-│   └── outputs/                               # Summary CSV/JSON tables and 300 DPI figures
+│   └── outputs/                               # Summary CSV/JSON tables and 300 DPI PNG figures
 ├── paper/
 │   ├── main.tex                               # IEEE Transactions manuscript source
 │   ├── main.pdf                               # Compiled 8-page manuscript
-│   ├── references.bib                         # Bibliography
-│   └── figures/                               # Publication figures (300 DPI PNG)
+│   ├── references.bib                         # Bibliography (19 entries)
+│   └── figures/                               # Vector PDF and 300 DPI PNG publication figures (7 figures)
 ├── scripts/
 │   ├── 2_cleaning/                            # OBIS, FISHGLOB v2.0.1, and GREP ingestion & QA
 │   ├── 3_dataPrep/                            # Marine fish subset, 0.25° grid regions, effort, 3D GREP mask
 │   ├── 3_calcMetricOnBiasCorrectionMethods/   # Core M0/M1/M2 estimators, annual series, and unit tests
 │   └── 4_experiments/                         # V1 validation, E1/E2 trends & bootstrap, E3 sensitivity, B1 benchmark, plots
+├── CITATION.cff
+├── LICENSE
 ├── requirements.txt
 └── README.md
 ```
@@ -66,7 +71,7 @@ python -c "import pyspark; print(pyspark.__version__)"
 
 Because raw and intermediate scientific datasets exceed GitHub file limits, follow **[data/README.md](data/README.md)** to either:
 1. Download and extract the pre-processed cleaned Parquet archive (~3.7 GB) into `data/`, or
-2. Rebuild from scratch from OBIS (AWS Open Data S3), Copernicus Marine GREP, and FISHGLOB v2.0.1 (Zenodo).
+2. Rebuild from scratch from OBIS (AWS Open Data S3), Copernicus Marine GREP (`GLOBAL_MULTIYEAR_PHY_ENS_001_031`), and FISHGLOB v2.0.1 (Zenodo `10218308`).
 
 ---
 
@@ -119,20 +124,30 @@ python scripts/4_experiments/d_e3_coverage_sensitivity.py
 # B1: Apache Spark scalability & cross-engine numerical verification (DuckDB / pandas)
 python scripts/4_experiments/d_b1_sparkEfficiencyMeasure.py
 
-# Publication figures (300 DPI)
+# Publication figures (vector PDF + 300 DPI PNG)
+python scripts/4_experiments/d_fig0_framework.py
 python scripts/4_experiments/d_resultFig.py
 ```
 
 ---
 
+## Acknowledgement
+
+This research was supported by The VNUHCM-University of Information Technology's Scientific Research Support Fund.
+
 ## Citation
 
-If you use this code or derived outputs, please cite:
+If you use this code or derived outputs, please cite using `CITATION.cff` or the following BibTeX entry:
 
 ```bibtex
 @article{pham2026marine_redistribution,
-  author  = {Pham, Dinh C. and Nguyen-Thi, Han Q.},
+  author  = {Pham, Dinh Cong and Nguyen, Han Thi Quynh and Nguyen Ho Duy, Tri and Nguyen, Tri},
   title   = {Multi-Dimensional Redistribution of Global Marine Fishes Under Ocean Warming: A Bias-Corrected Multidecadal Analysis (1993--2024)},
-  year    = {2026}
+  year    = {2026},
+  url     = {https://github.com/Dingglebell/marine-fish-redistribution-3d}
 }
 ```
+
+## License
+
+Code in this repository is released under the [MIT License](LICENSE). Underlying open datasets retain their respective upstream licenses (see [data/README.md](data/README.md) and `data/metadata/obis_licenses.tsv`).

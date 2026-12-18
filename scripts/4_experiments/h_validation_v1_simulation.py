@@ -1,7 +1,7 @@
 """(V1b) - Method validation on known-trend synthetic simulations.
 
 Experimental design:
-- Simulates 30-year (1995-2024) marine fish presence datasets on a 0.25-deg grid with
+- Simulates 30-year (1995-2024) marine fish presence datasets on a 32-cell 1.0-deg grid with
   EXACT known ground-truth trends:
   1. `null_zero`:      0.0 deg/decade latitude,   0.0 m/decade depth
   2. `poleward_deep`: +0.6 deg/decade latitude, +15.0 m/decade depth
